@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Mi perfil{% endblock %}
+
+{% block contenido %}
+<div class="encabezado-pagina"><h1>Mi perfil</h1><p>Sus datos y sus mascotas.</p></div>
+
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="panel h-100">
+      <h2 class="panel-titulo">{{ user.get_full_name|default:user.username }}</h2>
+      <p class="mb-1"><strong>Usuario:</strong> {{ user.username }}</p>
+      <p class="mb-1"><strong>Correo:</strong> {{ user.email }}</p>
+      <p class="mb-1"><strong>Teléfono:</strong> {{ perfil.telefono|default:"No registrado" }}</p>
+      <p class="mb-1"><strong>Dirección:</strong> {{ perfil.direccion|default:"No registrada" }}</p>
+      <p class="mb-0"><strong>Barrio:</strong> {{ perfil.barrio|default:"No registrado" }}</p>
+    </div>
+  </div>
+
+  <div class="col-md-7">
+    <div class="panel h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="panel-titulo mb-0">Mis mascotas</h2>
+        <a class="btn btn-sm btn-success" href="{% url 'nueva_mascota' %}">Agregar mascota</a>
+      </div>
+      <ul class="list-group list-group-flush">
+        {% for mascota in mascotas %}
+        <li class="list-group-item px-0 d-flex align-items-center gap-3">
+          <span class="fs-3">{% if mascota.especie == 'GATO' %}🐱{% elif mascota.especie == 'PERRO' %}🐶{% else %}🐾{% endif %}</span>
+          <div>
+            <strong>{{ mascota.nombre }}</strong> <span class="badge etiqueta">{{ mascota.get_especie_display }}</span><br>
+            <small class="text-secondary">{% if mascota.raza %}{{ mascota.raza }} · {% endif %}{{ mascota.edad_anios }} año(s)</small>
+          </div>
+        </li>
+        {% empty %}
+        <li class="list-group-item px-0 text-secondary">Aún no ha registrado mascotas.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Productos{% endblock %}
+
+{% block contenido %}
+<div class="encabezado-pagina"><h1>Productos para su mascota</h1><p>Filtre por categoría o busque por nombre.</p></div>
+
+<form class="barra-filtros row g-2 mb-4 mx-0" method="get">
+  <div class="col-md-4">
+    <select class="form-select" name="categoria" aria-label="Categoría">
+      <option value="">Todas las categorías</option>
+      {% for categoria in categorias %}
+      <option value="{{ categoria.id }}" {% if categoria_id == categoria.id|stringformat:"s" %}selected{% endif %}>{{ categoria.nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-5">
+    <input class="form-control" type="search" name="q" value="{{ busqueda }}" placeholder="Buscar por nombre" aria-label="Buscar">
+  </div>
+  <div class="col-md-3 d-flex gap-1">
+    <button class="btn btn-success" type="submit">Filtrar</button>
+    <a class="btn btn-link" href="{% url 'lista_productos' %}">Limpiar</a>
+  </div>
+</form>
+
+<div class="row g-3">
+  {% for producto in productos %}
+  <div class="col-sm-6 col-lg-3">{% include 'incluidos/tarjeta_producto.html' %}</div>
+  {% empty %}
+  <div class="col-12"><div class="vacio"><span class="icono">🔎</span>No encontramos productos con esos criterios.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

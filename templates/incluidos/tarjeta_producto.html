@@ -1,0 +1,22 @@
+<div class="card tarjeta-producto h-100">
+  {% if producto.imagen %}
+  <img class="imagen-producto" src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+  {% else %}
+  <div class="sin-imagen ph-{{ producto.categoria.nombre|slugify }}"></div>
+  {% endif %}
+  <div class="card-body">
+    <span class="badge etiqueta mb-2">{{ producto.categoria.nombre }}</span>
+    <h5 class="card-title h6 fw-bold">{{ producto.nombre }}</h5>
+    <p class="precio mb-1">${{ producto.precio|floatformat:0 }}</p>
+    {% if producto.stock == 0 %}
+    <small class="estado-stock agotado">Agotado</small>
+    {% elif producto.stock < 5 %}
+    <small class="estado-stock poco">¡Últimas {{ producto.stock }} unidades!</small>
+    {% else %}
+    <small class="estado-stock ok">Disponible</small>
+    {% endif %}
+  </div>
+  <div class="card-footer bg-transparent border-0 pb-3">
+    <a class="btn btn-sm btn-success" href="{% url 'detalle_producto' producto.id %}">Ver detalle</a>
+  </div>
+</div>

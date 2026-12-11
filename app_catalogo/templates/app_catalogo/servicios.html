@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Servicios{% endblock %}
+
+{% block contenido %}
+<div class="encabezado-pagina"><h1>Servicios con cita</h1><p>Atendemos de lunes a sábado, de 8:00 a.m. a 5:00 p.m.</p></div>
+
+<div class="row g-3">
+  {% for servicio in servicios %}
+  <div class="col-md-6 col-lg-4">{% include 'incluidos/tarjeta_servicio.html' %}</div>
+  {% empty %}
+  <div class="col-12"><div class="vacio"><span class="icono">✂️</span>Aún no hay servicios disponibles.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

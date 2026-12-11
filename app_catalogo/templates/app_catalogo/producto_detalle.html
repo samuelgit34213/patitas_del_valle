@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block titulo %}{{ producto.nombre }}{% endblock %}
+
+{% block contenido %}
+<a class="btn btn-link ps-0 mb-2" href="{% url 'lista_productos' %}">← Volver al catálogo</a>
+<div class="panel">
+  <div class="row g-4 align-items-center">
+    <div class="col-md-5">
+      {% if producto.imagen %}
+      <img class="img-fluid rounded-4" src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+      {% else %}
+      <div class="sin-imagen ph-{{ producto.categoria.nombre|slugify }}" style="height:320px;font-size:6rem;border-radius:18px"></div>
+      {% endif %}
+    </div>
+    <div class="col-md-7">
+      <span class="badge etiqueta mb-2">{{ producto.categoria.nombre }}</span>
+      <h1 class="h2 fw-bold">{{ producto.nombre }}</h1>
+      <p class="precio fs-3">${{ producto.precio|floatformat:0 }}</p>
+      <p>{{ producto.descripcion }}</p>
+
+      {% if producto.stock > 0 %}
+      <p class="estado-stock ok">Unidades disponibles: {{ producto.stock }}</p>
+      {% if producto.stock < 5 %}<p class="estado-stock poco">¡Quedan pocas unidades!</p>{% endif %}
+      <form method="post" action="{% url 'agregar_al_carrito' producto.id %}" class="d-flex gap-2" style="max-width: 320px;">
+        {% csrf_token %}
+        <input class="form-control" type="number" name="cantidad" value="1" min="1" max="{{ producto.stock }}" aria-label="Cantidad">
+        <button class="btn btn-success text-nowrap" type="submit">Agregar al carrito</button>
+      </form>
+      {% else %}
+      <p class="estado-stock agotado fs-6">Producto agotado por el momento.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

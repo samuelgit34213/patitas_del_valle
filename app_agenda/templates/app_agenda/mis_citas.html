@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Mis citas{% endblock %}
+
+{% block contenido %}
+<div class="encabezado-pagina"><h1>Mis citas</h1></div>
+
+{% if citas %}
+<div class="tabla-patitas table-responsive">
+  <table class="table align-middle">
+    <thead><tr><th>Servicio</th><th>Mascota</th><th>Fecha y hora</th><th>Estado</th><th></th></tr></thead>
+    <tbody>
+      {% for cita in citas %}
+      <tr>
+        <td class="fw-semibold">{{ cita.servicio.nombre }}</td>
+        <td>{{ cita.mascota.nombre }}</td>
+        <td>{{ cita.fecha_hora|date:"d/m/Y H:i" }}</td>
+        <td><span class="insignia insignia-{{ cita.estado }}">{{ cita.get_estado_display }}</span></td>
+        <td>
+          {% if cita.estado == "SOLICITADA" or cita.estado == "CONFIRMADA" %}
+          <form method="post" action="{% url 'cancelar_cita' cita.id %}">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-danger" type="submit">Cancelar</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="vacio"><span class="icono">📅</span>Aún no tiene citas. <a href="{% url 'lista_servicios' %}">Agende un servicio</a>.</div>
+{% endif %}
+{% endblock %}

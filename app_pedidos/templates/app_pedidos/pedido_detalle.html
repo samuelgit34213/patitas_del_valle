@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Pedido #{{ pedido.id }}{% endblock %}
+
+{% block contenido %}
+<div class="encabezado-pagina d-flex align-items-center gap-3 flex-wrap">
+  <h1>Pedido #{{ pedido.id }}</h1>
+  <span class="insignia insignia-{{ pedido.estado }}">{{ pedido.get_estado_display }}</span>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="panel h-100">
+      <h2 class="panel-titulo">Datos del pedido</h2>
+      <p class="mb-1"><strong>Fecha:</strong> {{ pedido.creado_en|date:"d/m/Y H:i" }}</p>
+      <p class="mb-1"><strong>Pago:</strong> {{ pedido.get_metodo_pago_display }}</p>
+      <p class="mb-1"><strong>Entrega en:</strong> {{ pedido.direccion_entrega }}</p>
+      {% if pedido.notas %}<p class="mb-0"><strong>Notas:</strong> {{ pedido.notas }}</p>{% endif %}
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="tabla-patitas table-responsive">
+      <table class="table">
+        <thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th></tr></thead>
+        <tbody>
+          {% for detalle in pedido.detalles.all %}
+          <tr>
+            <td>{{ detalle.nombre_producto }}</td>
+            <td>{{ detalle.cantidad }}</td>
+            <td>${{ detalle.precio_unitario|floatformat:0 }}</td>
+            <td>${{ detalle.subtotal|floatformat:0 }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot><tr><th colspan="3" class="text-end">Total</th><th class="precio">${{ pedido.total|floatformat:0 }}</th></tr></tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+<a class="btn btn-link ps-0 mt-2" href="{% url 'mis_pedidos' %}">← Volver a mis pedidos</a>
+{% endblock %}

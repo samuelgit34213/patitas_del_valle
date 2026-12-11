@@ -1,0 +1,166 @@
+/* Patitas del Valle · estilos propios (se suman a Bootstrap) */
+:root {
+  --verde: #0f5c56;
+  --verde-oscuro: #0a3f3b;
+  --menta: #dff1ec;
+  --mango: #ffb52e;
+  --mango-oscuro: #e79a0c;
+  --tinta: #17302c;
+  --suave: #5f7773;
+  --fondo: #f4f8f7;
+  --linea: #d9e6e2;
+  --radio: 18px;
+}
+
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  background: var(--fondo);
+  color: var(--tinta);
+  line-height: 1.6;
+}
+h1, h2, h3, h4, h5, .navbar-brand {
+  font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--verde-oscuro);
+}
+a { color: var(--verde); }
+a:hover { color: var(--verde-oscuro); }
+:focus-visible { outline: 3px solid var(--mango); outline-offset: 2px; }
+
+/* ---------- Barra superior ---------- */
+.barra-patitas {
+  background: #fff;
+  border-bottom: 1px solid var(--linea);
+  position: sticky; top: 0; z-index: 1030;
+}
+.barra-patitas .navbar-brand { font-weight: 800; font-size: 1.35rem; color: var(--verde); }
+.barra-patitas .nav-link { color: var(--tinta); font-weight: 500; border-radius: 999px; padding: .4rem .9rem !important; }
+.barra-patitas .nav-link:hover { background: var(--menta); }
+.pastilla-carrito {
+  background: var(--mango); color: var(--tinta) !important; font-weight: 700;
+}
+.pastilla-carrito:hover { background: var(--mango-oscuro) !important; }
+.pastilla-carrito .conteo {
+  background: var(--verde-oscuro); color: #fff; border-radius: 999px;
+  padding: 0 .5rem; font-size: .8rem; margin-left: .25rem;
+}
+
+/* ---------- Botones ---------- */
+.btn { border-radius: 999px; font-weight: 600; padding: .55rem 1.3rem; }
+.btn-sm { padding: .3rem .9rem; }
+.btn-success, .btn-patitas { background: var(--verde); border-color: var(--verde); color: #fff; }
+.btn-success:hover, .btn-patitas:hover { background: var(--verde-oscuro); border-color: var(--verde-oscuro); color: #fff; }
+.btn-mango { background: var(--mango); border-color: var(--mango); color: var(--tinta); }
+.btn-mango:hover { background: var(--mango-oscuro); border-color: var(--mango-oscuro); color: var(--tinta); }
+.btn-outline-success { color: var(--verde); border-color: var(--verde); }
+.btn-outline-success:hover { background: var(--verde); border-color: var(--verde); }
+
+/* ---------- Portada ---------- */
+.portada {
+  position: relative; overflow: hidden;
+  background: var(--verde); color: #fff;
+  border-radius: 28px; padding: 4.5rem 3rem;
+}
+.portada::before, .portada::after {
+  content: ""; position: absolute; border-radius: 50%;
+}
+.portada::before { width: 340px; height: 340px; background: var(--verde-oscuro); right: -90px; top: -120px; }
+.portada::after { width: 190px; height: 190px; background: var(--mango); right: 90px; bottom: -80px; }
+.portada > * { position: relative; z-index: 1; }
+.portada h1 { color: #fff; font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.8rem); max-width: 14ch; }
+.portada .lead { max-width: 46ch; color: #d4ece7; }
+.portada-huellas { position: absolute; right: 2.2rem; bottom: 1.5rem; font-size: 4rem; z-index: 1; transform: rotate(-12deg); }
+
+/* ---------- Secciones ---------- */
+.titulo-seccion { font-weight: 800; font-size: 1.7rem; margin-bottom: 1rem; }
+.encabezado-pagina { margin-bottom: 1.5rem; }
+.encabezado-pagina h1 { font-weight: 800; font-size: 2rem; margin: 0; }
+.encabezado-pagina p { color: var(--suave); margin: 0; }
+
+.tira-beneficios { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.beneficio {
+  background: #fff; border: 1px solid var(--linea); border-radius: var(--radio);
+  padding: 1rem 1.2rem; display: flex; gap: .8rem; align-items: center;
+}
+.beneficio .icono { font-size: 1.8rem; }
+.beneficio strong { display: block; color: var(--verde-oscuro); }
+.beneficio span { color: var(--suave); font-size: .9rem; }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta-producto, .tarjeta-servicio {
+  background: #fff; border: 1px solid var(--linea); border-radius: var(--radio);
+  overflow: hidden; transition: box-shadow .2s ease, border-color .2s ease;
+}
+.tarjeta-producto:hover, .tarjeta-servicio:hover { border-color: var(--verde); box-shadow: 0 10px 28px rgba(15, 92, 86, .12); }
+.imagen-producto { height: 190px; width: 100%; object-fit: cover; }
+.sin-imagen {
+  height: 190px; display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; background: var(--menta);
+}
+.sin-imagen::before { content: "🐾"; }
+.ph-alimento::before { content: "🍖"; }
+.ph-juguetes::before { content: "🎾"; }
+.ph-accesorios::before { content: "🦮"; }
+.ph-higiene::before { content: "🧴"; }
+.ph-alimento { background: #fff1d6; }
+.ph-juguetes { background: #e3ecff; }
+.ph-accesorios { background: #fde4e1; }
+.ph-higiene { background: #dff1ec; }
+.ph-peluqueria::before { content: "✂️"; }
+.ph-veterinaria::before { content: "🩺"; }
+.ph-paseo::before { content: "🌳"; }
+.ph-peluqueria { background: #fde4e1; }
+.ph-veterinaria { background: #e3ecff; }
+.ph-paseo { background: #e2f3d9; }
+.sin-imagen.corto { height: 110px; font-size: 2.8rem; }
+
+.precio { color: var(--verde); font-weight: 800; font-size: 1.25rem; font-family: "Bricolage Grotesque", sans-serif; }
+.etiqueta { background: var(--menta); color: var(--verde-oscuro); font-weight: 600; border-radius: 999px; padding: .35em .8em; }
+.estado-stock { font-size: .85rem; font-weight: 600; }
+.estado-stock.ok { color: #1f7a4d; }
+.estado-stock.poco { color: #b45309; }
+.estado-stock.agotado { color: #b02a37; }
+
+/* ---------- Filtros ---------- */
+.barra-filtros {
+  background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); padding: .9rem;
+}
+.form-control, .form-select { border-radius: 12px; border-color: var(--linea); padding: .6rem .9rem; }
+.form-control:focus, .form-select:focus { border-color: var(--verde); box-shadow: 0 0 0 .2rem rgba(15, 92, 86, .15); }
+.form-label { font-weight: 600; font-size: .92rem; }
+
+/* ---------- Formularios y paneles ---------- */
+.panel {
+  background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 1.75rem;
+}
+.panel-titulo { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
+.tabla-patitas { background: #fff; border-radius: var(--radio); overflow: hidden; border: 1px solid var(--linea); }
+.tabla-patitas table { margin: 0; }
+.tabla-patitas thead th { background: var(--menta); color: var(--verde-oscuro); border: 0; font-weight: 700; }
+.tabla-patitas td, .tabla-patitas th { padding: .85rem 1rem; }
+
+.insignia { display: inline-block; border-radius: 999px; padding: .25em .8em; font-size: .82rem; font-weight: 700; }
+.insignia-PENDIENTE, .insignia-SOLICITADA { background: #fff1d6; color: #8a5a00; }
+.insignia-PAGADO, .insignia-CONFIRMADA { background: #e3ecff; color: #25498f; }
+.insignia-ENVIADO { background: #e8e0fa; color: #5233a3; }
+.insignia-ENTREGADO, .insignia-REALIZADA { background: #dcf3e6; color: #1f7a4d; }
+.insignia-CANCELADO, .insignia-CANCELADA { background: #fde4e1; color: #a02530; }
+
+.vacio {
+  text-align: center; padding: 3.5rem 1rem; background: #fff; border: 2px dashed var(--linea);
+  border-radius: var(--radio); color: var(--suave);
+}
+.vacio .icono { font-size: 3rem; display: block; margin-bottom: .5rem; }
+
+/* ---------- Alertas ---------- */
+.alert { border: 0; border-radius: 14px; font-weight: 500; }
+
+/* ---------- Pie ---------- */
+.pie-patitas { background: var(--verde-oscuro); color: #bcd9d4; margin-top: 4rem; padding: 2rem 0; }
+.pie-patitas strong { color: #fff; font-family: "Bricolage Grotesque", sans-serif; font-size: 1.15rem; }
+
+@media (max-width: 575px) {
+  .portada { padding: 2.5rem 1.5rem; border-radius: 22px; }
+  .portada-huellas { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Inicio{% endblock %}
+
+{% block contenido %}
+<section class="portada mb-4">
+  <h1>Todo para su mejor amigo, en Cali</h1>
+  <p class="lead mb-4">Alimento, accesorios y servicios de peluquería, veterinaria y paseos con cita.</p>
+  <a class="btn btn-mango btn-lg me-2" href="{% url 'lista_productos' %}">Ver productos</a>
+  <a class="btn btn-outline-light btn-lg" href="{% url 'lista_servicios' %}">Agendar un servicio</a>
+  <span class="portada-huellas" aria-hidden="true">🐕</span>
+</section>
+
+<div class="tira-beneficios mb-5">
+  <div class="beneficio"><span class="icono">🚚</span><div><strong>Domicilio en Cali</strong><span>Pague contra entrega</span></div></div>
+  <div class="beneficio"><span class="icono">📅</span><div><strong>Citas en línea</strong><span>Lunes a sábado</span></div></div>
+  <div class="beneficio"><span class="icono">🩺</span><div><strong>Cuidado profesional</strong><span>Peluquería y veterinaria</span></div></div>
+</div>
+
+<h2 class="titulo-seccion">Productos destacados</h2>
+<div class="row g-3 mb-5">
+  {% for producto in destacados %}
+  <div class="col-sm-6 col-lg-3">{% include 'incluidos/tarjeta_producto.html' %}</div>
+  {% empty %}
+  <div class="col-12"><div class="vacio"><span class="icono">🦴</span>Aún no hay productos cargados.</div></div>
+  {% endfor %}
+</div>
+
+<h2 class="titulo-seccion">Nuestros servicios</h2>
+<div class="row g-3">
+  {% for servicio in servicios %}
+  <div class="col-md-4">{% include 'incluidos/tarjeta_servicio.html' %}</div>
+  {% empty %}
+  <div class="col-12"><div class="vacio"><span class="icono">✂️</span>Aún no hay servicios cargados.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}
