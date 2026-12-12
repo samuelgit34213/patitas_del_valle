@@ -11,7 +11,7 @@ Proyecto integrador del curso de Django 5.2 (SENA – ADSO).
 6. python manage.py runserver
 
 ## Datos de ejemplo
-Ingrese como administrador y pulse «Cargar datos de ejemplo» en el menú.
+Ingrese como administrador y pulse «Cargar datos de ejemplo»
 
 ## Pruebas
 python manage.py test
