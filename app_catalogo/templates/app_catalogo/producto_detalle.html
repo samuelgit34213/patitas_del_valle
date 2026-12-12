@@ -10,11 +10,15 @@
   <div class="row g-4 align-items-center">
     <div class="col-md-6">
       <div class="detalle-imagen">
+        {% with ruta=producto|ilustracion %}
         {% if producto.imagen %}
         <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+        {% elif ruta %}
+        <img src="{% static ruta %}" alt="{{ producto.nombre }}">
         {% else %}
-        <img src="{% static producto|ilustracion %}" alt="{{ producto.nombre }}">
+        <div class="sin-imagen ph-{{ producto.categoria.nombre|slugify }}" style="height:320px;font-size:6rem"></div>
         {% endif %}
+        {% endwith %}
       </div>
     </div>
     <div class="col-md-6">

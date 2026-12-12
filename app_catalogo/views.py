@@ -83,6 +83,9 @@ def inicializar(request):
         ("Multivitamínico para perros", "Salud", 52000, 21, "Refuerza defensas, pelaje y energía diaria."),
         ("Antipulgas en pipeta (3 unidades)", "Salud", 38000, 2, "Protección mensual contra pulgas y garrapatas."),
         ("Suplemento articular para perros", "Salud", 68000, 11, "Apoyo para articulaciones en perros adultos y senior."),
+        ("Alimento completo para perro 400 gr", "Alimento", 14000, 30, "Porción pequeña de alimento balanceado, ideal para probar."),
+        ("Carne para gato 100 gr", "Alimento", 6500, 50, "Alimento húmedo en trozos, sabor carne, para gatos exigentes."),
+        ("Shampoo para gatos 250 ml", "Higiene", 29000, 16, "Fórmula suave que deja el pelaje brillante y sin enredos."),
     ]
     for nombre, categoria, precio, stock, descripcion in productos:
         Producto.objects.get_or_create(

@@ -1,11 +1,15 @@
 {% load static catalogo_extras %}
 <article class="tarjeta-producto h-100 aparece">
   <a class="tp-imagen" href="{% url 'detalle_producto' producto.id %}" aria-label="Ver {{ producto.nombre }}">
+    {% with ruta=producto|ilustracion %}
     {% if producto.imagen %}
     <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" loading="lazy">
+    {% elif ruta %}
+    <img src="{% static ruta %}" alt="{{ producto.nombre }}" loading="lazy">
     {% else %}
-    <img src="{% static producto|ilustracion %}" alt="{{ producto.nombre }}" loading="lazy">
+    <div class="sin-imagen ph-{{ producto.categoria.nombre|slugify }}"></div>
     {% endif %}
+    {% endwith %}
     {% if producto.stock == 0 %}<span class="cinta agotado">Agotado</span>
     {% elif producto.stock < 5 %}<span class="cinta poco">¡Últimas {{ producto.stock }}!</span>{% endif %}
   </a>

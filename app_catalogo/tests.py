@@ -57,7 +57,7 @@ class InicializarTests(TestCase):
         self.client.get(reverse("inicializar"))
 
         self.assertEqual(Categoria.objects.count(), 5)
-        self.assertEqual(Producto.objects.count(), 24)
+        self.assertEqual(Producto.objects.count(), 27)
         self.assertEqual(Servicio.objects.count(), 10)
 
     def test_visitante_anonimo_es_enviado_al_login(self):
@@ -67,20 +67,38 @@ class InicializarTests(TestCase):
 
 
 class IlustracionTests(TestCase):
-    def test_producto_usa_su_ilustracion_por_nombre(self):
-        categoria = Categoria.objects.create(nombre="Alimento")
-        gatito = Producto(nombre="Concentrado gatito 3 kg", categoria=categoria, precio=1, stock=1)
-        perro = Producto(nombre="Concentrado adulto 8 kg", categoria=categoria, precio=1, stock=1)
-        self.assertTrue(ilustracion(gatito).endswith("concentrado-gato.jpg"))
-        self.assertTrue(ilustracion(perro).endswith("concentrado-perro.jpg"))
+    def setUp(self):
+        self.categoria = Categoria.objects.create(nombre="Alimento")
 
-    def test_producto_desconocido_usa_la_huella(self):
-        categoria = Categoria.objects.create(nombre="Otros")
-        raro = Producto(nombre="Algo nuevo", categoria=categoria, precio=1, stock=1)
-        self.assertTrue(ilustracion(raro).endswith("huella.jpg"))
+    def producto(self, nombre):
+        return Producto(nombre=nombre, categoria=self.categoria, precio=1, stock=1)
 
-    def test_servicio_usa_ilustracion_por_palabra_o_por_tipo(self):
-        spa = Servicio(nombre="Spa canino completo", tipo="PELUQUERIA", precio=1)
+    def test_producto_usa_la_imagen_que_le_corresponde(self):
+        self.assertEqual(ilustracion(self.producto("Concentrado gatito 3 kg")), "img/productos/alimento para gato 2kg.jpg")
+        self.assertEqual(
+            ilustracion(self.producto("Concentrado adulto raza mediana 8 kg")),
+            "img/productos/alimento para perros adultos 8kg.jpg",
+        )
+        self.assertEqual(ilustracion(self.producto("Shampoo para gatos 250 ml")), "img/productos/shampoo para gatos.jpg")
+        self.assertEqual(ilustracion(self.producto("Shampoo hipoalergénico 500 ml")), "img/productos/shampoo para perros.jpg")
+
+    def test_producto_sin_imagen_devuelve_vacio(self):
+        self.assertEqual(ilustracion(self.producto("Algo nuevo")), "")
+
+    def test_servicio_usa_su_imagen_o_ninguna(self):
         paseo = Servicio(nombre="Paseo de una hora", tipo="PASEO", precio=1)
-        self.assertTrue(ilustracion(spa).endswith("spa.jpg"))
-        self.assertTrue(ilustracion(paseo).endswith("paseo.jpg"))
+        bano = Servicio(nombre="Baño higiénico para gatos", tipo="PELUQUERIA", precio=1)
+        unas = Servicio(nombre="Corte de uñas y limpieza de oídos", tipo="PELUQUERIA", precio=1)
+        self.assertEqual(ilustracion(paseo), "img/productos/paseo de mascotas.jpg")
+        self.assertEqual(ilustracion(bano), "img/productos/baño para perros y gatos.jpg")
+        self.assertEqual(ilustracion(unas), "")
+
+    def test_todas_las_imagenes_referenciadas_existen(self):
+        from pathlib import Path
+
+        from django.conf import settings
+
+        from .templatetags.catalogo_extras import PRODUCTOS, RUTA, SERVICIOS
+
+        for _, archivo in PRODUCTOS + SERVICIOS:
+            self.assertTrue((Path(settings.BASE_DIR) / "static" / RUTA / archivo).exists(), archivo)

@@ -1,11 +1,15 @@
 {% load static catalogo_extras %}
 <article class="tarjeta-servicio h-100 aparece">
   <a class="tp-imagen" href="{% url 'agendar' servicio.id %}" aria-label="Agendar {{ servicio.nombre }}">
+    {% with ruta=servicio|ilustracion %}
     {% if servicio.imagen %}
     <img src="{{ servicio.imagen.url }}" alt="{{ servicio.nombre }}" loading="lazy">
+    {% elif ruta %}
+    <img src="{% static ruta %}" alt="{{ servicio.nombre }}" loading="lazy">
     {% else %}
-    <img src="{% static servicio|ilustracion %}" alt="{{ servicio.nombre }}" loading="lazy">
+    <div class="sin-imagen ph-{{ servicio.tipo|lower }}"></div>
     {% endif %}
+    {% endwith %}
     <span class="cinta tipo">{{ servicio.get_tipo_display }}</span>
   </a>
   <div class="tp-cuerpo">
