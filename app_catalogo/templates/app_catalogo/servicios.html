@@ -3,49 +3,13 @@
 {% block titulo %}Servicios{% endblock %}
 
 {% block contenido %}
-<div class="cabecera-seccion">
-  <div class="encabezado-pagina mb-0">
-    <h1>Servicios con cita en línea</h1>
-    <p>Atendemos de lunes a sábado, de 8:00 a.m. a 5:00 p.m., en turnos cada 30 minutos.</p>
-  </div>
-  <span class="badge etiqueta fs-6">{{ servicios|length }} servicio{{ servicios|length|pluralize:"s" }}</span>
-</div>
+<div class="encabezado-pagina"><h1>Servicios con cita</h1><p>Atendemos de lunes a sábado, de 8:00 a.m. a 5:00 p.m.</p></div>
 
-<div class="tira-categorias mb-4">
-  <a class="chip-categoria {% if not tipo_activo %}activa{% endif %}" href="{% url 'lista_servicios' %}">
-    <i class="bi bi-stars"></i> Todos los servicios
-  </a>
-  {% for codigo, etiqueta in tipos_servicio %}
-  <a class="chip-categoria {% if tipo_activo == codigo %}activa{% endif %}" href="{% url 'lista_servicios' %}?tipo={{ codigo }}">
-    {% if codigo == "PELUQUERIA" %}<i class="bi bi-scissors"></i>
-    {% elif codigo == "VETERINARIA" %}<i class="bi bi-heart-pulse"></i>
-    {% else %}<i class="bi bi-tree"></i>{% endif %}
-    {{ etiqueta }}
-  </a>
-  {% endfor %}
-</div>
-
-<div class="row g-3 g-lg-4 mb-5">
+<div class="row g-3">
   {% for servicio in servicios %}
   <div class="col-md-6 col-lg-4">{% include 'incluidos/tarjeta_servicio.html' %}</div>
   {% empty %}
   <div class="col-12"><div class="vacio"><span class="icono">✂️</span>Aún no hay servicios disponibles.</div></div>
   {% endfor %}
-</div>
-
-<div class="panel">
-  <div class="row g-3 align-items-center">
-    <div class="col-md-8">
-      <h2 class="h5 fw-bold mb-1"><i class="bi bi-info-circle text-success me-1"></i> ¿Cómo funcionan las citas?</h2>
-      <p class="mb-0 text-secondary small">Registre su mascota en su perfil, seleccione el servicio que desea y elija la fecha y hora disponible. Puede cancelar o revisar el estado de sus citas desde <strong>Mis citas</strong>.</p>
-    </div>
-    <div class="col-md-4 text-md-end">
-      {% if user.is_authenticated %}
-      <a class="btn btn-outline-success" href="{% url 'mis_citas' %}">Ver mis citas</a>
-      {% else %}
-      <a class="btn btn-success" href="{% url 'login' %}">Ingresar para agendar</a>
-      {% endif %}
-    </div>
-  </div>
 </div>
 {% endblock %}

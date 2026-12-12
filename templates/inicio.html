@@ -4,110 +4,63 @@
 {% block titulo %}Inicio{% endblock %}
 
 {% block contenido %}
-<section class="portada mb-4">
-  <div class="row g-4 align-items-center">
-    <div class="col-lg-6">
-      <span class="etiqueta-hero"><i class="bi bi-stars"></i> Tienda, spa y veterinaria en Cali</span>
-      <h1>Todo el bienestar para su mejor amigo</h1>
-      <p class="lead mb-4">Alimento nutritivo, juguetes, accesorios, salud preventiva y servicios de peluquería, veterinaria y paseos con cita en línea.</p>
-      <div class="d-flex flex-wrap gap-2">
-        <a class="btn btn-mango btn-lg" href="{% url 'lista_productos' %}">
-          <i class="bi bi-bag-check me-1"></i> Explorar productos
-        </a>
-        <a class="btn btn-outline-light btn-lg" href="{% url 'lista_servicios' %}">
-          <i class="bi bi-calendar2-heart me-1"></i> Agendar servicio
-        </a>
-      </div>
-      <div class="hero-metricas">
-        <div class="dato"><strong>+20</strong><span>Productos seleccionados</span></div>
-        <div class="dato"><strong>9</strong><span>Servicios especializados</span></div>
-        <div class="dato"><strong>Lun – Sáb</strong><span>Citas en tiempo real</span></div>
-      </div>
-    </div>
-    <div class="col-lg-6">
-      <div class="marco-hero">
-        <img src="{% static 'img/hero-mascotas.jpg' %}" alt="Perro y gato felices en Patitas del Valle">
-        <div class="sello-hero">
-          <i class="bi bi-shield-check"></i>
-          <div>
-            <strong class="d-block">Cuidado de confianza</strong>
-            <span class="text-secondary">Atención veterinaria y spa sin estrés</span>
-          </div>
-        </div>
-      </div>
+<section class="portada">
+  <div>
+    <span class="sello">🐾 Tienda y agenda para mascotas · Cali</span>
+    <h1>Todo para su <span>mejor amigo</span>, en un solo lugar</h1>
+    <p class="lead">Alimento, juguetes, salud y servicios de peluquería, veterinaria y paseos con cita en línea.</p>
+    <a class="btn btn-mango btn-lg me-2 mb-2" href="{% url 'lista_productos' %}">Ver productos</a>
+    <a class="btn btn-outline-light btn-lg mb-2" href="{% url 'lista_servicios' %}">Agendar un servicio</a>
+    <div class="portada-cifras">
+      <div><strong>+20</strong><span>productos</span></div>
+      <div><strong>10</strong><span>servicios con cita</span></div>
+      <div><strong>6 días</strong><span>de atención</span></div>
     </div>
   </div>
+  <div class="portada-img"><img src="{% static 'img/hero.svg' %}" alt="Perro y gato felices"></div>
 </section>
 
-<section class="tira-beneficios mb-5" aria-label="Beneficios">
-  <div class="beneficio">
-    <span class="icono-caja"><i class="bi bi-truck"></i></span>
-    <div><strong>Domicilio en Cali</strong><span>Reciba en casa y pague contra entrega</span></div>
-  </div>
-  <div class="beneficio">
-    <span class="icono-caja"><i class="bi bi-calendar2-check"></i></span>
-    <div><strong>Citas en línea</strong><span>Horarios disponibles cada 30 min</span></div>
-  </div>
-  <div class="beneficio">
-    <span class="icono-caja"><i class="bi bi-heart-pulse"></i></span>
-    <div><strong>Atención profesional</strong><span>Peluquería, profilaxis y consulta</span></div>
-  </div>
-  <div class="beneficio">
-    <span class="icono-caja"><i class="bi bi-award"></i></span>
-    <div><strong>Calidad garantizada</strong><span>Nutrición y cuidado para perros y gatos</span></div>
-  </div>
-</section>
+<div class="tira-beneficios">
+  <div class="beneficio"><span class="icono">🚚</span><div><strong>Domicilio en Cali</strong><span>Pague contra entrega</span></div></div>
+  <div class="beneficio"><span class="icono">📅</span><div><strong>Citas en línea</strong><span>Lunes a sábado</span></div></div>
+  <div class="beneficio"><span class="icono">🩺</span><div><strong>Cuidado profesional</strong><span>Peluquería y veterinaria</span></div></div>
+</div>
 
 {% if categorias %}
-<section class="mb-5">
-  <div class="cabecera-seccion">
-    <div>
-      <h2 class="titulo-seccion">Explore por categoría</h2>
-      <p class="subtitulo-seccion">Encuentre justo lo que su perro o gato necesita hoy.</p>
-    </div>
-    <a class="btn btn-sm btn-outline-success" href="{% url 'lista_productos' %}">Ver catálogo completo</a>
-  </div>
-  <div class="tira-categorias">
+<section class="seccion">
+  <div class="cabecera-seccion"><div><h2 class="titulo-seccion">Compre por categoría</h2><p class="subtitulo-seccion">Encuentre rápido lo que su mascota necesita.</p></div></div>
+  <div class="rejilla-categorias">
     {% for categoria in categorias %}
-    <a class="chip-categoria" href="{% url 'lista_productos' %}?categoria={{ categoria.id }}">
-      {% if categoria.nombre == "Alimento" %}<i class="bi bi-bowl-hot"></i>
-      {% elif categoria.nombre == "Juguetes" %}<i class="bi bi-dribbble"></i>
-      {% elif categoria.nombre == "Accesorios" %}<i class="bi bi-tag"></i>
-      {% elif categoria.nombre == "Higiene" %}<i class="bi bi-droplet"></i>
-      {% else %}<i class="bi bi-heart-pulse"></i>{% endif %}
-      <span>{{ categoria.nombre }}</span>
+    <a class="categoria-tile" href="{% url 'lista_productos' %}?categoria={{ categoria.id }}">
+      <span class="cat-icono ph-{{ categoria.nombre|slugify }}"></span>
+      <strong>{{ categoria.nombre }}</strong>
+      <small>{{ categoria.descripcion|truncatechars:38 }}</small>
     </a>
     {% endfor %}
   </div>
 </section>
 {% endif %}
 
-<section class="mb-5">
+<section class="seccion">
   <div class="cabecera-seccion">
-    <div>
-      <h2 class="titulo-seccion">Productos destacados</h2>
-      <p class="subtitulo-seccion">Los favoritos de nuestra tienda con envío el mismo día en Cali.</p>
-    </div>
-    <a class="btn btn-sm btn-outline-success" href="{% url 'lista_productos' %}">Ver todos los productos →</a>
+    <div><h2 class="titulo-seccion">Productos destacados</h2><p class="subtitulo-seccion">Lo más pedido por nuestros clientes.</p></div>
+    <a href="{% url 'lista_productos' %}">Ver todos →</a>
   </div>
-  <div class="row g-3 g-lg-4">
+  <div class="row g-3">
     {% for producto in destacados %}
-    <div class="col-sm-6 col-lg-3">{% include 'incluidos/tarjeta_producto.html' %}</div>
+    <div class="col-6 col-lg-3">{% include 'incluidos/tarjeta_producto.html' %}</div>
     {% empty %}
     <div class="col-12"><div class="vacio"><span class="icono">🦴</span>Aún no hay productos cargados.</div></div>
     {% endfor %}
   </div>
 </section>
 
-<section class="mb-5">
+<section class="seccion">
   <div class="cabecera-seccion">
-    <div>
-      <h2 class="titulo-seccion">Nuestros servicios con cita</h2>
-      <p class="subtitulo-seccion">Peluquería, spa, veterinaria y paseos ecológicos supervisados.</p>
-    </div>
-    <a class="btn btn-sm btn-outline-success" href="{% url 'lista_servicios' %}">Ver todos los servicios →</a>
+    <div><h2 class="titulo-seccion">Nuestros servicios</h2><p class="subtitulo-seccion">Agende en línea y llegue a la hora.</p></div>
+    <a href="{% url 'lista_servicios' %}">Ver todos →</a>
   </div>
-  <div class="row g-3 g-lg-4">
+  <div class="row g-3">
     {% for servicio in servicios %}
     <div class="col-md-6 col-lg-4">{% include 'incluidos/tarjeta_servicio.html' %}</div>
     {% empty %}
@@ -116,19 +69,23 @@
   </div>
 </section>
 
-<section class="banner-cta">
-  <div class="row align-items-center g-3">
-    <div class="col-lg-8">
-      <h2 class="titulo-seccion mb-1">¿Primera vez visitando Patitas del Valle?</h2>
-      <p class="mb-0 text-secondary">Cree su cuenta gratis, registre a sus mascotas y agende citas de peluquería, veterinaria o paseo en menos de un minuto.</p>
-    </div>
-    <div class="col-lg-4 text-lg-end">
-      {% if user.is_authenticated %}
-      <a class="btn btn-success btn-lg" href="{% url 'perfil' %}"><i class="bi bi-person-heart me-1"></i> Ir a mi perfil</a>
-      {% else %}
-      <a class="btn btn-success btn-lg" href="{% url 'registro' %}"><i class="bi bi-person-plus me-1"></i> Crear cuenta gratis</a>
-      {% endif %}
-    </div>
+<section class="seccion">
+  <div class="cabecera-seccion"><div><h2 class="titulo-seccion">¿Cómo funciona?</h2></div></div>
+  <div class="pasos">
+    <div class="paso"><h3>Cree su cuenta</h3><p>Regístrese gratis y registre a su mascota en un minuto.</p></div>
+    <div class="paso"><h3>Elija y agregue</h3><p>Llene el carrito o agende un servicio con la fecha que le convenga.</p></div>
+    <div class="paso"><h3>Reciba o asista</h3><p>Le llevamos el pedido a casa o lo esperamos en su cita.</p></div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="cta-banda">
+    <div><h2>¿Listo para consentir a su mascota?</h2><p>Cree su cuenta y haga su primer pedido hoy.</p></div>
+    {% if user.is_authenticated %}
+    <a class="btn btn-success btn-lg" href="{% url 'lista_productos' %}">Ir a la tienda</a>
+    {% else %}
+    <a class="btn btn-success btn-lg" href="{% url 'registro' %}">Crear mi cuenta</a>
+    {% endif %}
   </div>
 </section>
 {% endblock %}

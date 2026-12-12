@@ -1,20 +1,19 @@
-{% load catalogo_extras %}
-<div class="card tarjeta-servicio h-100">
-  <div class="marco-imagen-servicio">
-    <img class="imagen-producto" src="{% imagen_servicio servicio %}" alt="{{ servicio.nombre }}" loading="lazy">
-    <span class="etiqueta-flotante">{{ servicio.get_tipo_display }}</span>
+{% load static catalogo_extras %}
+<article class="tarjeta-servicio h-100 aparece">
+  <a class="tp-imagen" href="{% url 'agendar' servicio.id %}" aria-label="Agendar {{ servicio.nombre }}">
+    {% if servicio.imagen %}
+    <img src="{{ servicio.imagen.url }}" alt="{{ servicio.nombre }}" loading="lazy">
+    {% else %}
+    <img src="{% static servicio|ilustracion %}" alt="{{ servicio.nombre }}" loading="lazy">
+    {% endif %}
+    <span class="cinta tipo">{{ servicio.get_tipo_display }}</span>
+  </a>
+  <div class="tp-cuerpo">
+    <h3 class="tp-titulo">{{ servicio.nombre }}</h3>
+    <p class="tp-desc">{{ servicio.descripcion }}</p>
   </div>
-  <div class="card-body d-flex flex-column">
-    <h3 class="card-title h5 fw-bold mb-2">{{ servicio.nombre }}</h3>
-    <p class="card-text small text-secondary mb-3">{{ servicio.descripcion }}</p>
-    <div class="mt-auto d-flex justify-content-between align-items-center">
-      <span class="precio">${{ servicio.precio|floatformat:0 }}</span>
-      <span class="badge etiqueta"><i class="bi bi-clock me-1"></i>{{ servicio.duracion_minutos }} min</span>
-    </div>
+  <div class="tp-pie">
+    <div><span class="precio">${{ servicio.precio|floatformat:0 }}</span><br><small class="text-secondary">⏱ {{ servicio.duracion_minutos }} min</small></div>
+    <a class="btn btn-sm btn-mango" href="{% url 'agendar' servicio.id %}">Agendar cita</a>
   </div>
-  <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
-    <a class="btn btn-mango w-100" href="{% url 'agendar' servicio.id %}">
-      <i class="bi bi-calendar2-plus me-1"></i> Agendar cita
-    </a>
-  </div>
-</div>
+</article>

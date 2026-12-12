@@ -1,4 +1,4 @@
-# Patitas del Valle – Tienda y agenda para mascotas 
+# Patitas del Valle – Tienda y agenda para mascotas (Cali)
 
 Proyecto integrador del curso de Django 5.2 (SENA – ADSO).
 
@@ -17,5 +17,4 @@ Ingrese como administrador y pulse «Cargar datos de ejemplo» en el menú.
 python manage.py test
 
 ## Autor
-Samuel – Ficha 3232516
-
+Samuel – Ficha XXXXXX
