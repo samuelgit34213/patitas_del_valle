@@ -17,4 +17,4 @@ Ingrese como administrador y pulse «Cargar datos de ejemplo» en el menú.
 python manage.py test
 
 ## Autor
-Samuel – Ficha XXXXXX
+Samuel – Ficha 3232516
