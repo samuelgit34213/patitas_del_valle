@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e4f5e9"/>
+      <stop offset="100%" stop-color="#ccead4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="45%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0a3f3b" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <circle cx="540" cy="80" r="110" fill="#0f5c56" fill-opacity="0.14"/>
+  <circle cx="90" cy="410" r="95" fill="#0f5c56" fill-opacity="0.12"/>
+  <ellipse cx="320" cy="235" rx="220" ry="175" fill="url(#glow)"/>
+  <ellipse cx="320" cy="395" rx="145" ry="20" fill="#0a3f3b" fill-opacity="0.12"/>
+  
+      <g filter="url(#sh)">
+        <!-- Distant mountains of Cali (Farallones vibe) -->
+        <polygon points="80,320 210,160 340,320" fill="#91c7b8"/>
+        <polygon points="240,320 390,135 550,320" fill="#6fb09f"/>
+        <circle cx="170" cy="120" r="34" fill="#ffb52e"/>
+        <!-- Trail path -->
+        <path d="M260 400 Q310 345 360 320 Q405 298 440 300" fill="none" stroke="#f7e2bc" stroke-width="34" stroke-linecap="round"/>
+        <!-- Trees -->
+        <circle cx="490" cy="235" r="44" fill="#0f5c56"/><rect x="482" y="272" width="16" height="58" rx="4" fill="#7c4f2b"/>
+        <circle cx="150" cy="250" r="38" fill="#187a72"/><rect x="143" y="282" width="14" height="48" rx="4" fill="#7c4f2b"/>
+        <!-- Two dog silhouettes / paw badge -->
+        <circle cx="320" cy="310" r="42" fill="#ffffff"/>
+        <circle cx="320" cy="320" r="13" fill="#0f5c56"/>
+        <circle cx="301" cy="301" r="6" fill="#0f5c56"/><circle cx="314" cy="294" r="6" fill="#0f5c56"/>
+        <circle cx="327" cy="294" r="6" fill="#0f5c56"/><circle cx="339" cy="301" r="6" fill="#0f5c56"/>
+      </g>
+    
+</svg>

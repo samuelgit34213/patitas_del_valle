@@ -1,36 +1,71 @@
 {% extends 'base.html' %}
+{% load catalogo_extras %}
 
 {% block titulo %}{{ producto.nombre }}{% endblock %}
 
 {% block contenido %}
-<a class="btn btn-link ps-0 mb-2" href="{% url 'lista_productos' %}">← Volver al catálogo</a>
-<div class="panel">
+<nav aria-label="Ruta de navegación" class="mb-3">
+  <ol class="breadcrumb small mb-0">
+    <li class="breadcrumb-item"><a href="{% url 'inicio' %}">Inicio</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'lista_productos' %}">Productos</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'lista_productos' %}?categoria={{ producto.categoria.id }}">{{ producto.categoria.nombre }}</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ producto.nombre }}</li>
+  </ol>
+</nav>
+
+<div class="panel mb-5">
   <div class="row g-4 align-items-center">
     <div class="col-md-5">
-      {% if producto.imagen %}
-      <img class="img-fluid rounded-4" src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
-      {% else %}
-      <div class="sin-imagen ph-{{ producto.categoria.nombre|slugify }}" style="height:320px;font-size:6rem;border-radius:18px"></div>
-      {% endif %}
+      <div class="galeria-detalle">
+        <img src="{% imagen_producto producto %}" alt="{{ producto.nombre }}">
+      </div>
     </div>
     <div class="col-md-7">
       <span class="badge etiqueta mb-2">{{ producto.categoria.nombre }}</span>
-      <h1 class="h2 fw-bold">{{ producto.nombre }}</h1>
-      <p class="precio fs-3">${{ producto.precio|floatformat:0 }}</p>
-      <p>{{ producto.descripcion }}</p>
+      <h1 class="h2 fw-bold mb-2">{{ producto.nombre }}</h1>
+      <p class="precio fs-2 mb-3">${{ producto.precio|floatformat:0 }}</p>
+      <p class="text-secondary mb-4">{{ producto.descripcion|default:"Producto seleccionado por nuestro equipo para el cuidado diario de su mascota." }}</p>
 
       {% if producto.stock > 0 %}
-      <p class="estado-stock ok">Unidades disponibles: {{ producto.stock }}</p>
-      {% if producto.stock < 5 %}<p class="estado-stock poco">¡Quedan pocas unidades!</p>{% endif %}
-      <form method="post" action="{% url 'agregar_al_carrito' producto.id %}" class="d-flex gap-2" style="max-width: 320px;">
+      <div class="mb-3 d-flex flex-wrap gap-3 align-items-center">
+        <span class="estado-stock ok"><i class="bi bi-check-circle-fill"></i> Unidades disponibles: {{ producto.stock }}</span>
+        {% if producto.stock < 5 %}
+        <span class="estado-stock poco"><i class="bi bi-lightning-fill"></i> ¡Quedan pocas unidades!</span>
+        {% endif %}
+      </div>
+      <form method="post" action="{% url 'agregar_al_carrito' producto.id %}" class="d-flex gap-2" style="max-width: 360px;">
         {% csrf_token %}
         <input class="form-control" type="number" name="cantidad" value="1" min="1" max="{{ producto.stock }}" aria-label="Cantidad">
-        <button class="btn btn-success text-nowrap" type="submit">Agregar al carrito</button>
+        <button class="btn btn-success text-nowrap px-4" type="submit">
+          <i class="bi bi-cart-plus me-1"></i> Agregar al carrito
+        </button>
       </form>
       {% else %}
-      <p class="estado-stock agotado fs-6">Producto agotado por el momento.</p>
+      <p class="estado-stock agotado fs-6"><i class="bi bi-x-circle-fill"></i> Producto agotado por el momento.</p>
       {% endif %}
+
+      <div class="garantias-detalle">
+        <div class="garantia-item"><i class="bi bi-truck"></i><span>Envíos en toda Cali</span></div>
+        <div class="garantia-item"><i class="bi bi-cash-coin"></i><span>Pago contra entrega</span></div>
+        <div class="garantia-item"><i class="bi bi-patch-check"></i><span>Garantía de calidad</span></div>
+      </div>
     </div>
   </div>
 </div>
+
+{% if relacionados %}
+<section>
+  <div class="cabecera-seccion">
+    <div>
+      <h2 class="titulo-seccion">También en {{ producto.categoria.nombre }}</h2>
+      <p class="subtitulo-seccion">Otros productos recomendados para complementar su compra.</p>
+    </div>
+  </div>
+  <div class="row g-3 g-lg-4">
+    {% for producto in relacionados %}
+    <div class="col-sm-6 col-lg-3">{% include 'incluidos/tarjeta_producto.html' %}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 {% endblock %}

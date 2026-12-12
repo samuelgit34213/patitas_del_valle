@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8f6f2"/>
+      <stop offset="100%" stop-color="#d3ece5"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="45%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0a3f3b" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <circle cx="540" cy="80" r="110" fill="#0f5c56" fill-opacity="0.14"/>
+  <circle cx="90" cy="410" r="95" fill="#0f5c56" fill-opacity="0.12"/>
+  <ellipse cx="320" cy="235" rx="220" ry="175" fill="url(#glow)"/>
+  <ellipse cx="320" cy="395" rx="145" ry="20" fill="#0a3f3b" fill-opacity="0.12"/>
+  
+      <g filter="url(#sh)">
+        <!-- Pouch -->
+        <rect x="165" y="185" width="310" height="175" rx="28" fill="#ffffff" stroke="#c8dfd9" stroke-width="4"/>
+        <rect x="165" y="185" width="310" height="58" rx="24" fill="#0f5c56"/>
+        <!-- Flip cap -->
+        <rect x="245" y="152" width="150" height="44" rx="14" fill="#ffb52e" stroke="#e09408" stroke-width="3"/>
+        <!-- Tissue pulling out -->
+        <path d="M275 162 C265 110 305 95 335 120 C355 100 385 115 365 162 Z" fill="#f7fbfa" stroke="#d9e6e2" stroke-width="3"/>
+        <!-- Paw icon on pouch -->
+        <circle cx="320" cy="306" r="14" fill="#0f5c56"/>
+        <circle cx="299" cy="286" r="6" fill="#0f5c56"/><circle cx="313" cy="279" r="6" fill="#0f5c56"/>
+        <circle cx="327" cy="279" r="6" fill="#0f5c56"/><circle cx="341" cy="286" r="6" fill="#0f5c56"/>
+      </g>
+    
+</svg>

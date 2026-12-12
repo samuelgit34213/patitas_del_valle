@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eaf4f2"/>
+      <stop offset="100%" stop-color="#d6e8e3"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="45%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0a3f3b" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <circle cx="540" cy="80" r="110" fill="#0f5c56" fill-opacity="0.14"/>
+  <circle cx="90" cy="410" r="95" fill="#0f5c56" fill-opacity="0.12"/>
+  <ellipse cx="320" cy="235" rx="220" ry="175" fill="url(#glow)"/>
+  <ellipse cx="320" cy="395" rx="145" ry="20" fill="#0a3f3b" fill-opacity="0.12"/>
+  
+      <g filter="url(#sh)">
+        <g transform="translate(320,235) rotate(-25)">
+          <!-- Handle -->
+          <rect x="-18" y="25" width="36" height="145" rx="18" fill="#d89b5c"/>
+          <circle cx="0" cy="145" r="7" fill="#fff"/>
+          <!-- Brush head -->
+          <rect x="-72" y="-115" width="144" height="145" rx="38" fill="#0f5c56"/>
+          <rect x="-56" y="-98" width="112" height="110" rx="28" fill="#dff1ec"/>
+          <!-- Bristle pins -->
+          <g fill="#5f7773">
+            <circle cx="-32" cy="-72" r="4"/><circle cx="-10" cy="-72" r="4"/><circle cx="12" cy="-72" r="4"/><circle cx="34" cy="-72" r="4"/>
+            <circle cx="-32" cy="-48" r="4"/><circle cx="-10" cy="-48" r="4"/><circle cx="12" cy="-48" r="4"/><circle cx="34" cy="-48" r="4"/>
+            <circle cx="-32" cy="-24" r="4"/><circle cx="-10" cy="-24" r="4"/><circle cx="12" cy="-24" r="4"/><circle cx="34" cy="-24" r="4"/>
+            <circle cx="-32" cy="0" r="4"/><circle cx="-10" cy="0" r="4"/><circle cx="12" cy="0" r="4"/><circle cx="34" cy="0" r="4"/>
+          </g>
+        </g>
+      </g>
+    
+</svg>

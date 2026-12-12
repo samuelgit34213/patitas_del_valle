@@ -3,10 +3,28 @@
 {% block titulo %}Productos{% endblock %}
 
 {% block contenido %}
-<div class="encabezado-pagina"><h1>Productos para su mascota</h1><p>Filtre por categoría o busque por nombre.</p></div>
+<div class="cabecera-seccion">
+  <div class="encabezado-pagina mb-0">
+    <h1>Catálogo para su mascota</h1>
+    <p>Alimento, juguetes, accesorios, higiene y salud preventiva con envío en Cali.</p>
+  </div>
+  <span class="badge etiqueta fs-6">{{ productos|length }} producto{{ productos|length|pluralize:"s" }}</span>
+</div>
 
-<form class="barra-filtros row g-2 mb-4 mx-0" method="get">
-  <div class="col-md-4">
+<div class="tira-categorias mb-3">
+  <a class="chip-categoria {% if not categoria_id %}activa{% endif %}" href="{% url 'lista_productos' %}{% if busqueda %}?q={{ busqueda|urlencode }}{% endif %}">
+    <i class="bi bi-grid"></i> Todas
+  </a>
+  {% for categoria in categorias %}
+  <a class="chip-categoria {% if categoria_id == categoria.id|stringformat:'s' %}activa{% endif %}"
+     href="{% url 'lista_productos' %}?categoria={{ categoria.id }}{% if busqueda %}&amp;q={{ busqueda|urlencode }}{% endif %}{% if orden %}&amp;orden={{ orden }}{% endif %}">
+    {{ categoria.nombre }}
+  </a>
+  {% endfor %}
+</div>
+
+<form class="barra-filtros row g-2 mb-4 mx-0 align-items-center" method="get">
+  <div class="col-md-3">
     <select class="form-select" name="categoria" aria-label="Categoría">
       <option value="">Todas las categorías</option>
       {% for categoria in categorias %}
@@ -14,20 +32,35 @@
       {% endfor %}
     </select>
   </div>
-  <div class="col-md-5">
-    <input class="form-control" type="search" name="q" value="{{ busqueda }}" placeholder="Buscar por nombre" aria-label="Buscar">
+  <div class="col-md-4">
+    <input class="form-control" type="search" name="q" value="{{ busqueda }}" placeholder="Buscar por nombre (ej. salmón, cama, collar)" aria-label="Buscar">
   </div>
-  <div class="col-md-3 d-flex gap-1">
-    <button class="btn btn-success" type="submit">Filtrar</button>
-    <a class="btn btn-link" href="{% url 'lista_productos' %}">Limpiar</a>
+  <div class="col-md-3">
+    <select class="form-select" name="orden" aria-label="Ordenar por">
+      <option value="">Orden alfabético</option>
+      <option value="precio_asc" {% if orden == "precio_asc" %}selected{% endif %}>Menor precio</option>
+      <option value="precio_desc" {% if orden == "precio_desc" %}selected{% endif %}>Mayor precio</option>
+    </select>
+  </div>
+  <div class="col-md-2 d-flex gap-1">
+    <button class="btn btn-success flex-grow-1" type="submit">Filtrar</button>
+    <a class="btn btn-outline-secondary" href="{% url 'lista_productos' %}" title="Limpiar filtros" aria-label="Limpiar filtros">
+      <i class="bi bi-x-lg"></i>
+    </a>
   </div>
 </form>
 
-<div class="row g-3">
+<div class="row g-3 g-lg-4">
   {% for producto in productos %}
   <div class="col-sm-6 col-lg-3">{% include 'incluidos/tarjeta_producto.html' %}</div>
   {% empty %}
-  <div class="col-12"><div class="vacio"><span class="icono">🔎</span>No encontramos productos con esos criterios.</div></div>
+  <div class="col-12">
+    <div class="vacio">
+      <span class="icono">🔎</span>
+      No encontramos productos con esos criterios.
+      <div class="mt-3"><a class="btn btn-sm btn-success" href="{% url 'lista_productos' %}">Ver todo el catálogo</a></div>
+    </div>
+  </div>
   {% endfor %}
 </div>
 {% endblock %}

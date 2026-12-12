@@ -1,13 +1,21 @@
 {% extends 'base.html' %}
+{% load catalogo_extras %}
 
 {% block titulo %}Agendar cita{% endblock %}
 
 {% block contenido %}
 <div class="row justify-content-center">
-  <div class="col-md-8 col-lg-6">
+  <div class="col-md-9 col-lg-7">
     <div class="panel">
-      <h1 class="h3 fw-bold mb-1">Agendar: {{ servicio.nombre }}</h1>
-      <p class="text-secondary">{{ servicio.get_tipo_display }} · {{ servicio.duracion_minutos }} min · <span class="precio fs-6">${{ servicio.precio|floatformat:0 }}</span></p>
+      <div class="d-flex flex-wrap align-items-center gap-3 pb-3 mb-3 border-bottom">
+        <img class="miniatura-carrito" style="width:76px;height:76px;" src="{% imagen_servicio servicio %}" alt="{{ servicio.nombre }}">
+        <div>
+          <span class="badge etiqueta mb-1">{{ servicio.get_tipo_display }}</span>
+          <h1 class="h4 fw-bold mb-1">Agendar: {{ servicio.nombre }}</h1>
+          <p class="mb-0 text-secondary small">{{ servicio.duracion_minutos }} min · <span class="precio fs-6">${{ servicio.precio|floatformat:0 }}</span></p>
+        </div>
+      </div>
+
       {% include 'incluidos/errores.html' %}
 
       <form method="post">
@@ -29,10 +37,12 @@
         </div>
         <div class="mb-3">
           <label class="form-label" for="observaciones">Observaciones (opcional)</label>
-          <input class="form-control" type="text" id="observaciones" name="observaciones" value="{{ datos.observaciones }}">
+          <input class="form-control" type="text" id="observaciones" name="observaciones" value="{{ datos.observaciones }}" placeholder="Alergias, comportamiento o indicaciones especiales">
         </div>
-        <button class="btn btn-success" type="submit">Solicitar cita</button>
-        <a class="btn btn-link" href="{% url 'lista_servicios' %}">Cancelar</a>
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-success" type="submit"><i class="bi bi-calendar-check me-1"></i> Solicitar cita</button>
+          <a class="btn btn-outline-secondary" href="{% url 'lista_servicios' %}">Cancelar</a>
+        </div>
       </form>
     </div>
   </div>

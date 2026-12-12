@@ -1,22 +1,37 @@
+{% load catalogo_extras %}
 <div class="card tarjeta-producto h-100">
-  {% if producto.imagen %}
-  <img class="imagen-producto" src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
-  {% else %}
-  <div class="sin-imagen ph-{{ producto.categoria.nombre|slugify }}"></div>
-  {% endif %}
-  <div class="card-body">
-    <span class="badge etiqueta mb-2">{{ producto.categoria.nombre }}</span>
-    <h5 class="card-title h6 fw-bold">{{ producto.nombre }}</h5>
-    <p class="precio mb-1">${{ producto.precio|floatformat:0 }}</p>
+  <a href="{% url 'detalle_producto' producto.id %}" class="marco-imagen d-block text-decoration-none">
+    <img class="imagen-producto" src="{% imagen_producto producto %}" alt="{{ producto.nombre }}" loading="lazy">
+    <span class="etiqueta-flotante">{{ producto.categoria.nombre }}</span>
     {% if producto.stock == 0 %}
-    <small class="estado-stock agotado">Agotado</small>
-    {% elif producto.stock < 5 %}
-    <small class="estado-stock poco">¡Últimas {{ producto.stock }} unidades!</small>
-    {% else %}
-    <small class="estado-stock ok">Disponible</small>
+    <span class="badge-agotado">Agotado</span>
     {% endif %}
+  </a>
+  <div class="card-body d-flex flex-column">
+    <h3 class="card-title h6 fw-bold mb-2">
+      <a class="tarjeta-titulo-enlace" href="{% url 'detalle_producto' producto.id %}">{{ producto.nombre }}</a>
+    </h3>
+    <div class="mt-auto">
+      <p class="precio mb-1">${{ producto.precio|floatformat:0 }}</p>
+      {% if producto.stock == 0 %}
+      <small class="estado-stock agotado"><i class="bi bi-x-circle"></i> Agotado</small>
+      {% elif producto.stock < 5 %}
+      <small class="estado-stock poco"><i class="bi bi-exclamation-circle"></i> ¡Últimas {{ producto.stock }} unidades!</small>
+      {% else %}
+      <small class="estado-stock ok"><i class="bi bi-check-circle"></i> Disponible</small>
+      {% endif %}
+    </div>
   </div>
-  <div class="card-footer bg-transparent border-0 pb-3">
-    <a class="btn btn-sm btn-success" href="{% url 'detalle_producto' producto.id %}">Ver detalle</a>
+  <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3 d-flex gap-2">
+    <a class="btn btn-sm btn-outline-success flex-grow-1" href="{% url 'detalle_producto' producto.id %}">Ver detalle</a>
+    {% if producto.stock > 0 %}
+    <form method="post" action="{% url 'agregar_al_carrito' producto.id %}">
+      {% csrf_token %}
+      <input type="hidden" name="cantidad" value="1">
+      <button class="btn btn-sm btn-success" type="submit" title="Agregar al carrito" aria-label="Agregar {{ producto.nombre }} al carrito">
+        <i class="bi bi-cart-plus"></i>
+      </button>
+    </form>
+    {% endif %}
   </div>
 </div>

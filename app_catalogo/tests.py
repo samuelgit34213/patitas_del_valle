@@ -12,6 +12,8 @@ class CatalogoTests(TestCase):
         Producto.objects.create(nombre="Concentrado adulto", categoria=alimento, precio=100000, stock=10)
         Producto.objects.create(nombre="Pelota de caucho", categoria=juguetes, precio=15000, stock=5)
         Producto.objects.create(nombre="Producto oculto", categoria=juguetes, precio=9000, stock=5, disponible=False)
+        Servicio.objects.create(nombre="Baño y corte canino", tipo="PELUQUERIA", precio=65000, duracion_minutos=90)
+        Servicio.objects.create(nombre="Paseo de una hora", tipo="PASEO", precio=25000, duracion_minutos=60)
 
     def test_lista_muestra_solo_productos_disponibles(self):
         respuesta = self.client.get(reverse("lista_productos"))
@@ -46,6 +48,11 @@ class CatalogoTests(TestCase):
         oculto = Producto.objects.get(nombre="Producto oculto")
         self.assertEqual(self.client.get(reverse("detalle_producto", args=[oculto.id])).status_code, 404)
 
+    def test_filtro_de_servicios_por_tipo(self):
+        respuesta = self.client.get(reverse("lista_servicios"), {"tipo": "PASEO"})
+        self.assertContains(respuesta, "Paseo de una hora")
+        self.assertNotContains(respuesta, "Baño y corte canino")
+
 
 class InicializarTests(TestCase):
     def test_cargar_datos_dos_veces_no_duplica(self):
@@ -55,9 +62,9 @@ class InicializarTests(TestCase):
         self.client.get(reverse("inicializar"))
         self.client.get(reverse("inicializar"))
 
-        self.assertEqual(Categoria.objects.count(), 4)
-        self.assertEqual(Producto.objects.count(), 12)
-        self.assertEqual(Servicio.objects.count(), 5)
+        self.assertEqual(Categoria.objects.count(), 5)
+        self.assertEqual(Producto.objects.count(), 22)
+        self.assertEqual(Servicio.objects.count(), 9)
 
     def test_visitante_anonimo_es_enviado_al_login(self):
         respuesta = self.client.get(reverse("inicializar"))

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef3ff"/>
+      <stop offset="100%" stop-color="#dce6ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="45%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0a3f3b" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <circle cx="540" cy="80" r="110" fill="#4c6ef5" fill-opacity="0.14"/>
+  <circle cx="90" cy="410" r="95" fill="#4c6ef5" fill-opacity="0.12"/>
+  <ellipse cx="320" cy="235" rx="220" ry="175" fill="url(#glow)"/>
+  <ellipse cx="320" cy="395" rx="145" ry="20" fill="#0a3f3b" fill-opacity="0.12"/>
+  
+      <g filter="url(#sh)">
+        <!-- Wand handle -->
+        <path d="M165 370 L395 130" stroke="#c88a4b" stroke-width="14" stroke-linecap="round"/>
+        <path d="M165 370 L215 318" stroke="#0f5c56" stroke-width="18" stroke-linecap="round"/>
+        <!-- Curved cord -->
+        <path d="M395 130 Q 455 180 425 255 T 435 320" fill="none" stroke="#17302c" stroke-width="4" stroke-linecap="round"/>
+        <!-- Bell -->
+        <circle cx="435" cy="316" r="16" fill="#ffb52e"/>
+        <path d="M423 316h24" stroke="#b37400" stroke-width="3"/>
+        <circle cx="435" cy="323" r="3.5" fill="#7a4e00"/>
+        <!-- Colorful feathers -->
+        <path d="M435 326 C475 350 490 385 455 398 C435 380 430 350 435 326z" fill="#0f5c56"/>
+        <path d="M435 326 C400 355 395 392 426 402 C440 382 442 352 435 326z" fill="#ff7b6b"/>
+        <path d="M435 326 C455 360 448 395 438 408 C422 390 425 355 435 326z" fill="#ffb52e"/>
+      </g>
+    
+</svg>

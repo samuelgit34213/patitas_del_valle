@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff6e4"/>
+      <stop offset="100%" stop-color="#fde6be"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="45%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0a3f3b" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <circle cx="540" cy="80" r="110" fill="#e79a0c" fill-opacity="0.14"/>
+  <circle cx="90" cy="410" r="95" fill="#e79a0c" fill-opacity="0.12"/>
+  <ellipse cx="320" cy="235" rx="220" ry="175" fill="url(#glow)"/>
+  <ellipse cx="320" cy="395" rx="145" ry="20" fill="#0a3f3b" fill-opacity="0.12"/>
+  
+      <g filter="url(#sh)">
+        <!-- Amber glass bottle -->
+        <rect x="255" y="165" width="130" height="205" rx="24" fill="#a85513"/>
+        <rect x="275" y="175" width="20" height="180" rx="10" fill="#c97229" opacity="0.45"/>
+        <!-- Dropper cap -->
+        <rect x="292" y="130" width="56" height="38" rx="8" fill="#17302c"/>
+        <path d="M304 130 C304 90 336 90 336 130 Z" fill="#0f5c56"/>
+        <!-- Label -->
+        <rect x="260" y="218" width="120" height="110" rx="12" fill="#fffdf7"/>
+        <circle cx="320" cy="260" r="22" fill="#ffb52e"/>
+        <path d="M320 246c-6 8-10 13-10 18a10 10 0 0 0 20 0c0-5-4-10-10-18z" fill="#d9680c"/>
+        <rect x="285" y="295" width="70" height="9" rx="4.5" fill="#0f5c56"/>
+        <!-- Golden softgel capsules -->
+        <ellipse cx="195" cy="345" rx="22" ry="12" transform="rotate(-20 195 345)" fill="#ffb52e"/>
+        <ellipse cx="445" cy="350" rx="22" ry="12" transform="rotate(15 445 350)" fill="#ffb52e"/>
+      </g>
+    
+</svg>
