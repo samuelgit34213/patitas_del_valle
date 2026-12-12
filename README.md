@@ -1,4 +1,4 @@
-# Patitas del Valle – Tienda y agenda para mascotas (Cali)
+# Patitas del Valle – Tienda y agenda para mascotas 
 
 Proyecto integrador del curso de Django 5.2 (SENA – ADSO).
 
