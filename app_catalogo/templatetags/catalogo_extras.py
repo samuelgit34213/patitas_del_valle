@@ -37,8 +37,8 @@ SERVICIOS = [
     ("vacun", "vacunacion para mascotas.jpg"),
     ("consulta", "consulta veterinaria.jpg"),
     ("control de peso", "consulta veterinaria.jpg"),
-    ("bano", "baño para perros y gatos.jpg"),
-    ("spa", "baño para perros y gatos.jpg"),
+    ("bano", "bano para perros y gatos.jpg"),
+    ("spa", "bano para perros y gatos.jpg"),
     ("paseo", "paseo de mascotas.jpg"),
 ]
 

@@ -166,3 +166,25 @@ LOGIN_URL = "/usuarios/login/"
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 7
 
 USE_THOUSAND_SEPARATOR = True
+
+# ---------- Correo electrónico (confirmación de cuenta) ----------
+# Sin configuración, el correo se imprime en la terminal (útil para probar en el computador).
+# Con BREVO_API_KEY se envía por la API HTTPS de Brevo (funciona en Render gratuito).
+# Con EMAIL_HOST se envía por SMTP (Gmail u otro; en Render gratuito los puertos 25/465/587 están bloqueados).
+BREVO_API_KEY = os.environ.get("BREVO_API_KEY", "")
+
+if BREVO_API_KEY:
+    EMAIL_BACKEND = "app_usuarios.correo_brevo.BrevoEmailBackend"
+elif os.environ.get("EMAIL_HOST"):
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    EMAIL_HOST = os.environ["EMAIL_HOST"]
+    EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+    EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "True") == "True"
+    EMAIL_USE_SSL = os.environ.get("EMAIL_USE_SSL", "False") == "True"
+    EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+    EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+    EMAIL_TIMEOUT = 15
+else:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Patitas del Valle <no-responder@patitas.example>")

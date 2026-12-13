@@ -25,6 +25,9 @@
           <input class="form-control" type="password" id="password" name="password" required>
         </div>
         <button class="btn btn-success" type="submit">Entrar</button>
+        {% if pendiente %}
+        <button class="btn btn-outline-success" type="submit" name="reenviar" value="1">Reenviar correo de confirmación</button>
+        {% endif %}
         <a class="btn btn-link" href="{% url 'registro' %}">Crear cuenta</a>
       </form>
     </div>

@@ -42,6 +42,23 @@ class CarritoTests(BasePedidosTests):
         self.client.post(reverse("agregar_al_carrito", args=[self.snack.id]), {"cantidad": "abc"})
         self.assertEqual(self.client.session["carrito"], {str(self.snack.id): 1})
 
+    def test_cantidad_vacia_se_trata_como_uno(self):
+        self.client.post(reverse("agregar_al_carrito", args=[self.snack.id]), {"cantidad": ""})
+        self.assertEqual(self.client.session["carrito"], {str(self.snack.id): 1})
+
+    def test_sin_el_campo_cantidad_tambien_se_agrega_uno(self):
+        self.client.post(reverse("agregar_al_carrito", args=[self.snack.id]))
+        self.assertEqual(self.client.session["carrito"], {str(self.snack.id): 1})
+
+    def test_cantidad_cero_o_negativa_se_trata_como_uno(self):
+        self.client.post(reverse("agregar_al_carrito", args=[self.concentrado.id]), {"cantidad": "-5"})
+        self.assertEqual(self.client.session["carrito"], {str(self.concentrado.id): 1})
+
+    def test_el_campo_de_cantidad_es_obligatorio_y_trae_valor(self):
+        respuesta = self.client.get(reverse("detalle_producto", args=[self.concentrado.id]))
+        self.assertContains(respuesta, 'name="cantidad" value="1"')
+        self.assertContains(respuesta, "required data-cantidad")
+
     def test_actualizar_y_quitar(self):
         self.agregar(self.concentrado, 1)
         self.client.post(reverse("actualizar_carrito", args=[self.concentrado.id]), {"cantidad": 4})

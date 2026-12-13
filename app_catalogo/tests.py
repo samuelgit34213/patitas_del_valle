@@ -90,7 +90,7 @@ class IlustracionTests(TestCase):
         bano = Servicio(nombre="Baño higiénico para gatos", tipo="PELUQUERIA", precio=1)
         unas = Servicio(nombre="Corte de uñas y limpieza de oídos", tipo="PELUQUERIA", precio=1)
         self.assertEqual(ilustracion(paseo), "img/productos/paseo de mascotas.jpg")
-        self.assertEqual(ilustracion(bano), "img/productos/baño para perros y gatos.jpg")
+        self.assertEqual(ilustracion(bano), "img/productos/bano para perros y gatos.jpg")
         self.assertEqual(ilustracion(unas), "")
 
     def test_todas_las_imagenes_referenciadas_existen(self):

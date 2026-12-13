@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es">
+<body style="margin:0;padding:24px;background:#f4f8f7;font-family:Arial,Helvetica,sans-serif;color:#17302c;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #d9e6e2;">
+    <tr><td style="background:#0f5c56;color:#ffffff;padding:22px 28px;font-size:22px;font-weight:bold;">🐾 Patitas del Valle</td></tr>
+    <tr><td style="padding:28px;">
+      <h1 style="margin:0 0 12px;font-size:20px;color:#0a3f3b;">Hola {{ usuario.first_name }}, confirme su cuenta</h1>
+      <p style="margin:0 0 20px;line-height:1.5;">Gracias por registrarse. Para activar su cuenta y poder iniciar sesión, pulse el botón:</p>
+      <p style="margin:0 0 24px;"><a href="{{ enlace }}" style="background:#ffb52e;color:#17302c;text-decoration:none;font-weight:bold;padding:12px 26px;border-radius:999px;display:inline-block;">Confirmar mi cuenta</a></p>
+      <p style="margin:0 0 6px;font-size:13px;color:#5f7773;">Si el botón no funciona, copie este enlace en el navegador:</p>
+      <p style="margin:0 0 20px;font-size:13px;word-break:break-all;"><a href="{{ enlace }}" style="color:#0f5c56;">{{ enlace }}</a></p>
+      <p style="margin:0;font-size:13px;color:#5f7773;">Si usted no creó esta cuenta, ignore este mensaje.</p>
+    </td></tr>
+  </table>
+</body>
+</html>

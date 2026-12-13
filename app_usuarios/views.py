@@ -3,15 +3,18 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
+from django.contrib.auth.tokens import default_token_generator
 from django.core.exceptions import ValidationError
 from django.shortcuts import redirect, render
-from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.encoding import force_str
+from django.utils.http import url_has_allowed_host_and_scheme, urlsafe_base64_decode
 from django.views.decorators.http import require_POST
 
+from .correos import enviar_confirmacion
 from .models import Mascota, Perfil
 from .permisos import crear_roles
 
-CAMPOS_REGISTRO = ("username", "first_name", "last_name", "email", "telefono", "direccion", "barrio")
+CAMPOS_REGISTRO = ("username", "first_name", "last_name", "email", "email2", "telefono", "direccion", "barrio")
 
 
 def validar_registro(datos, password, password2):
@@ -35,6 +38,8 @@ def validar_registro(datos, password, password2):
         errores.append("El correo electrónico no es válido.")
     elif User.objects.filter(email__iexact=correo).exists():
         errores.append("Ya existe una cuenta con ese correo electrónico.")
+    elif correo.lower() != datos["email2"].lower():
+        errores.append("Los correos electrónicos no coinciden.")
 
     if datos["telefono"]:
         if not datos["telefono"].isdigit():
@@ -73,6 +78,7 @@ def registro(request):
                 password=password,
                 first_name=datos["first_name"],
                 last_name=datos["last_name"],
+                is_active=False,  # se activa al confirmar el correo
             )
             Perfil.objects.create(
                 usuario=usuario,
@@ -83,9 +89,21 @@ def registro(request):
             cliente, _ = crear_roles()
             usuario.groups.add(cliente)
 
-            login(request, usuario)
-            messages.success(request, f"¡Bienvenido(a), {usuario.first_name}! Su cuenta fue creada correctamente.")
-            return redirect("inicio")
+            try:
+                enviar_confirmacion(request, usuario)
+            except Exception:
+                # Si el correo no sale, se deshace el registro para que pueda intentarlo de nuevo.
+                usuario.delete()
+                errores.append(
+                    "No pudimos enviar el correo de confirmación. Verifique que el correo esté bien escrito e intente de nuevo."
+                )
+            else:
+                messages.success(
+                    request,
+                    f"¡Cuenta creada! Le enviamos un correo a {usuario.email}. "
+                    "Ábralo y pulse el enlace para confirmar su cuenta (revise también la carpeta de spam).",
+                )
+                return redirect("login")
 
     return render(request, "app_usuarios/registro.html", {"errores": errores, "datos": datos})
 
@@ -96,13 +114,13 @@ def iniciar_sesion(request):
 
     siguiente = request.POST.get("next") or request.GET.get("next", "")
     error = None
+    pendiente = False
 
     if request.method == "POST":
-        usuario = authenticate(
-            request,
-            username=request.POST.get("username", "").strip(),
-            password=request.POST.get("password", ""),
-        )
+        nombre = request.POST.get("username", "").strip()
+        clave = request.POST.get("password", "")
+        usuario = authenticate(request, username=nombre, password=clave)
+
         if usuario is not None:
             login(request, usuario)
             messages.success(request, f"Hola de nuevo, {usuario.first_name or usuario.username}.")
@@ -112,9 +130,50 @@ def iniciar_sesion(request):
             if siguiente and destino_seguro:
                 return redirect(siguiente)
             return redirect("inicio")
-        error = "Usuario o contraseña incorrectos."
 
-    return render(request, "app_usuarios/login.html", {"error": error, "siguiente": siguiente})
+        # authenticate() devuelve None también para cuentas sin confirmar; se distingue aquí.
+        sin_confirmar = User.objects.filter(username__iexact=nombre, is_active=False).first()
+        if sin_confirmar is not None and sin_confirmar.check_password(clave):
+            pendiente = True
+            if "reenviar" in request.POST:
+                try:
+                    enviar_confirmacion(request, sin_confirmar)
+                    messages.success(request, f"Le enviamos de nuevo el correo de confirmación a {sin_confirmar.email}.")
+                except Exception:
+                    error = "No pudimos enviar el correo en este momento. Intente de nuevo en unos minutos."
+            else:
+                error = (
+                    "Su cuenta aún no está confirmada. Abra el correo que le enviamos y pulse el enlace "
+                    "(revise también la carpeta de spam)."
+                )
+        else:
+            error = "Usuario o contraseña incorrectos."
+
+    contexto = {"error": error, "siguiente": siguiente, "pendiente": pendiente}
+    return render(request, "app_usuarios/login.html", contexto)
+
+
+def confirmar_correo(request, uidb64, token):
+    """Activa la cuenta cuando la persona abre el enlace que llegó a su correo."""
+    try:
+        usuario = User.objects.get(pk=force_str(urlsafe_base64_decode(uidb64)))
+    except (TypeError, ValueError, OverflowError, User.DoesNotExist):
+        usuario = None
+
+    if usuario is not None and default_token_generator.check_token(usuario, token):
+        if usuario.is_active:
+            messages.info(request, "Su cuenta ya estaba confirmada. Puede iniciar sesión.")
+        else:
+            usuario.is_active = True
+            usuario.save(update_fields=["is_active"])
+            messages.success(request, "¡Correo confirmado! Su cuenta está activa. Ya puede iniciar sesión.")
+    else:
+        messages.error(
+            request,
+            "El enlace no es válido o ya venció. Si ya confirmó su cuenta, inicie sesión; "
+            "si no, ingrese para pedir un nuevo correo.",
+        )
+    return redirect("login")
 
 
 @require_POST

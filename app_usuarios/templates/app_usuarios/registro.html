@@ -30,6 +30,11 @@
             <input class="form-control" type="email" id="email" name="email" value="{{ datos.email }}" required>
           </div>
           <div class="col-md-6">
+            <label class="form-label" for="email2">Confirme el correo electrónico</label>
+            <input class="form-control" type="email" id="email2" name="email2" value="{{ datos.email2 }}" autocomplete="off" required>
+            <div class="form-text">Le enviaremos un mensaje para confirmar su cuenta.</div>
+          </div>
+          <div class="col-md-6">
             <label class="form-label" for="telefono">Teléfono (10 dígitos)</label>
             <input class="form-control" type="text" id="telefono" name="telefono" value="{{ datos.telefono }}">
           </div>

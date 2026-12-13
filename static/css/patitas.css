@@ -152,6 +152,15 @@ a:hover { color: var(--verde-oscuro); }
 .dato-rapido { background: var(--fondo); border: 1px solid var(--linea); border-radius: 14px; padding: .5rem .9rem; font-size: .9rem; }
 .dato-rapido strong { display: block; color: var(--verde-oscuro); }
 
+/* ---------- Selector de cantidad ---------- */
+.selector-cantidad { display: inline-flex; align-items: center; border: 1px solid var(--linea); border-radius: 999px; background: #fff; overflow: hidden; }
+.selector-cantidad input { width: 64px; border: 0; text-align: center; font-weight: 700; padding: .5rem 0; background: transparent; -moz-appearance: textfield; }
+.selector-cantidad input::-webkit-outer-spin-button, .selector-cantidad input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.selector-cantidad input:focus { outline: none; }
+.selector-cantidad:focus-within { border-color: var(--verde); box-shadow: 0 0 0 .2rem rgba(15, 92, 86, .15); }
+.btn-cantidad { border: 0; background: var(--menta); color: var(--verde-oscuro); width: 42px; height: 42px; font-size: 1.3rem; font-weight: 700; line-height: 1; cursor: pointer; transition: background .15s; }
+.btn-cantidad:hover { background: var(--mango); }
+
 /* ---------- Paneles, tablas, estados ---------- */
 .panel { background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 1.75rem; }
 .panel-titulo { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }

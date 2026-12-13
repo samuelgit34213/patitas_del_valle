@@ -1,0 +1,11 @@
+Hola {{ usuario.first_name }},
+
+Gracias por registrarse en Patitas del Valle.
+
+Para activar su cuenta y poder iniciar sesión, abra este enlace:
+
+{{ enlace }}
+
+Si usted no creó esta cuenta, ignore este mensaje.
+
+Patitas del Valle · Cali, Valle del Cauca
