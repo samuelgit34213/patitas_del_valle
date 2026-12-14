@@ -4,12 +4,32 @@ from django.utils.html import format_html
 from .models import Categoria, Producto, Servicio
 
 
+class ValoresPositivosMixin:
+    """Ayuda en el navegador: los campos numéricos no aceptan vacíos ni negativos.
+
+    La validación de verdad está en los modelos (validators) y también se aplica en el servidor.
+    """
+
+    limites = {}  # nombre del campo -> atributos HTML
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        campo = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if campo is not None and db_field.name in self.limites:
+            campo.widget.attrs.update(self.limites[db_field.name])
+            campo.required = True
+        return campo
+
+
 class CategoriaAdmin(admin.ModelAdmin):
     list_display = ("nombre", "descripcion")
     search_fields = ("nombre",)
 
 
-class ProductoAdmin(admin.ModelAdmin):
+class ProductoAdmin(ValoresPositivosMixin, admin.ModelAdmin):
+    limites = {
+        "precio": {"min": "0.01", "step": "0.01", "required": True},
+        "stock": {"min": "0", "step": "1", "required": True},
+    }
     list_display = ("nombre", "categoria", "precio", "stock", "alerta_stock", "disponible")
     list_filter = ("categoria", "disponible")
     search_fields = ("nombre", "categoria__nombre")
@@ -25,7 +45,11 @@ class ProductoAdmin(admin.ModelAdmin):
         return "Suficiente"
 
 
-class ServicioAdmin(admin.ModelAdmin):
+class ServicioAdmin(ValoresPositivosMixin, admin.ModelAdmin):
+    limites = {
+        "precio": {"min": "0.01", "step": "0.01", "required": True},
+        "duracion_minutos": {"min": "1", "step": "1", "required": True},
+    }
     list_display = ("nombre", "tipo", "precio", "duracion_minutos", "activo")
     list_filter = ("tipo", "activo")
     search_fields = ("nombre",)
