@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Mis mascotas{% endblock %}
+
+{% block contenido %}
+<div class="encabezado-pagina d-flex justify-content-between align-items-end flex-wrap gap-2">
+  <div>
+    <h1>Mis mascotas</h1>
+    <p>{% if mascotas %}Tiene {{ mascotas|length }} mascota{{ mascotas|length|pluralize }} registrada{{ mascotas|length|pluralize }}.{% else %}Registre a su mascota para agendar servicios.{% endif %}</p>
+  </div>
+  <a class="btn btn-mango" href="{% url 'nueva_mascota' %}">+ Agregar mascota</a>
+</div>
+
+<div class="row g-3">
+  {% for mascota in mascotas %}
+  <div class="col-sm-6 col-lg-4">
+    <article class="tarjeta-mascota h-100 aparece">
+      <div class="avatar-mascota {% if mascota.especie == 'GATO' %}gato{% elif mascota.especie == 'PERRO' %}perro{% else %}otra{% endif %}">
+        {% if mascota.especie == 'GATO' %}🐱{% elif mascota.especie == 'PERRO' %}🐶{% else %}🐾{% endif %}
+      </div>
+      <div class="tm-cuerpo">
+        <h2 class="tm-nombre">{{ mascota.nombre }}</h2>
+        <span class="badge etiqueta">{{ mascota.get_especie_display }}</span>
+        <dl class="tm-datos">
+          <div><dt>Raza</dt><dd>{{ mascota.raza|default:"Sin especificar" }}</dd></div>
+          <div><dt>Edad</dt><dd>{{ mascota.edad_anios }} año{{ mascota.edad_anios|pluralize }}</dd></div>
+          <div><dt>Citas</dt><dd>{{ mascota.total_citas }}</dd></div>
+        </dl>
+      </div>
+      <div class="tm-pie">
+        <a class="btn btn-sm btn-outline-success" href="{% url 'lista_servicios' %}">Agendar servicio</a>
+      </div>
+    </article>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <div class="vacio">
+      <span class="icono">🐶</span>
+      Aún no ha registrado mascotas.<br>
+      <a class="btn btn-success mt-3" href="{% url 'nueva_mascota' %}">Registrar mi primera mascota</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

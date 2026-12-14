@@ -38,3 +38,13 @@ Se usa la API de Brevo, que viaja por HTTPS.
 4. Guarde: Render vuelve a desplegar. Regístrese con un correo real y revise también la carpeta de spam.
 
 Sin estas variables, en Render el correo solo aparece en **Logs** y los clientes no lo reciben.
+
+## Recuperación de contraseña
+En la pantalla de ingreso, el enlace **¿Olvidó su contraseña?** lleva a `/usuarios/recuperar/`.
+La persona escribe su correo y le llega un mensaje con un botón para crear una contraseña nueva
+(el enlace vence a los 3 días y solo sirve una vez). Usa la misma configuración de correo de arriba.
+
+- Por seguridad, la página siempre dice «Revise su correo», exista o no el correo escrito.
+- Solo reciben el mensaje las cuentas ya confirmadas.
+- Si el envío falla, no se muestra en pantalla: en los **Logs** de Render aparece
+  `Failed to send password reset email`. Revise ahí `BREVO_API_KEY` y `DEFAULT_FROM_EMAIL`.

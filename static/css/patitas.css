@@ -198,3 +198,18 @@ a:hover { color: var(--verde-oscuro); }
   .hero-collage img { height: 120px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- Mis mascotas ---------- */
+.tarjeta-mascota { background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .2s, transform .2s, border-color .2s; }
+.tarjeta-mascota:hover { border-color: var(--verde); box-shadow: var(--sombra); transform: translateY(-4px); }
+.avatar-mascota { height: 120px; display: grid; place-items: center; font-size: 4rem; background: var(--menta); }
+.avatar-mascota.perro { background: #fff1d6; }
+.avatar-mascota.gato { background: #e3ecff; }
+.avatar-mascota.otra { background: #e2f3d9; }
+.tm-cuerpo { padding: 1rem 1.2rem .4rem; flex: 1; }
+.tm-nombre { font-size: 1.3rem; font-weight: 800; margin: 0 0 .4rem; }
+.tm-datos { margin: .9rem 0 0; display: grid; gap: .35rem; }
+.tm-datos div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--linea); padding-bottom: .3rem; font-size: .93rem; }
+.tm-datos dt { color: var(--suave); font-weight: 500; }
+.tm-datos dd { margin: 0; font-weight: 700; color: var(--verde-oscuro); }
+.tm-pie { padding: .5rem 1.2rem 1.2rem; }

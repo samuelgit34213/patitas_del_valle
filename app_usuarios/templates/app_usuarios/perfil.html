@@ -21,7 +21,7 @@
     <div class="panel h-100">
       <div class="d-flex justify-content-between align-items-center mb-3">
         <h2 class="panel-titulo mb-0">Mis mascotas</h2>
-        <a class="btn btn-sm btn-success" href="{% url 'nueva_mascota' %}">Agregar mascota</a>
+        <div class="d-flex gap-2"><a class="btn btn-sm btn-outline-success" href="{% url 'mis_mascotas' %}">Ver todas</a><a class="btn btn-sm btn-success" href="{% url 'nueva_mascota' %}">Agregar mascota</a></div>
       </div>
       <ul class="list-group list-group-flush">
         {% for mascota in mascotas %}

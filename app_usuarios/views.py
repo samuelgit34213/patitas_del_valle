@@ -1,11 +1,14 @@
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import views as vistas_auth
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.tokens import default_token_generator
 from django.core.exceptions import ValidationError
+from django.db.models import Count
 from django.shortcuts import redirect, render
+from django.urls import reverse_lazy
 from django.utils.encoding import force_str
 from django.utils.http import url_has_allowed_host_and_scheme, urlsafe_base64_decode
 from django.views.decorators.http import require_POST
@@ -215,10 +218,39 @@ def nueva_mascota(request):
                 edad_anios=int(datos["edad_anios"]),
             )
             messages.success(request, f"{datos['nombre']} fue registrado(a) correctamente.")
-            return redirect("perfil")
+            return redirect("mis_mascotas")
 
     return render(
         request,
         "app_usuarios/mascota_form.html",
         {"errores": errores, "datos": datos, "especies": Mascota.ESPECIES},
     )
+
+
+@login_required
+def mis_mascotas(request):
+    """Lista las mascotas del usuario con la sesión iniciada (y solo las suyas)."""
+    mascotas = (
+        Mascota.objects.filter(propietario=request.user).annotate(total_citas=Count("cita")).order_by("nombre")
+    )
+    return render(request, "app_usuarios/mis_mascotas.html", {"mascotas": mascotas})
+
+
+# ---------- Recuperación de contraseña (vistas de Django con nuestras plantillas) ----------
+class RecuperarPasswordView(vistas_auth.PasswordResetView):
+    """Pide el correo y envía el enlace para escribir una contraseña nueva."""
+
+    template_name = "app_usuarios/recuperar_password.html"
+    email_template_name = "emails/restablecer_password.txt"
+    html_email_template_name = "emails/restablecer_password.html"
+    subject_template_name = "emails/restablecer_asunto.txt"
+    success_url = reverse_lazy("recuperar_password_enviado")
+    # Nota: si el envío falla, Django no lo muestra en pantalla (para no revelar qué correos existen);
+    # el error queda registrado en los logs con el texto «Failed to send password reset email».
+
+
+class RestablecerPasswordView(vistas_auth.PasswordResetConfirmView):
+    """Formulario para escribir la contraseña nueva (se abre desde el enlace del correo)."""
+
+    template_name = "app_usuarios/restablecer_password.html"
+    success_url = reverse_lazy("restablecer_password_completo")

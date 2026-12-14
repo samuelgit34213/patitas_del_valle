@@ -241,3 +241,141 @@ class BrevoBackendTests(TestCase):
         self.assertEqual(datos["sender"], {"email": "tienda@correo.example", "name": "Patitas del Valle"})
         self.assertEqual(datos["to"], [{"email": "cliente@correo.example"}])
         self.assertEqual(datos["htmlContent"], "<b>Hola</b>")
+
+
+def enlace_de_restablecer():
+    """Ruta (sin dominio) del enlace para crear la contraseña nueva, del último correo enviado."""
+    return re.search(r"http://testserver(/usuarios/restablecer/\S+/)", mail.outbox[-1].body).group(1)
+
+
+class RecuperarPasswordTests(TestCase):
+    def setUp(self):
+        self.usuario = User.objects.create_user("marta", "marta@correo.example", "ClaveSegura#2026", first_name="Marta")
+
+    def test_la_pagina_de_recuperar_existe_y_se_enlaza_desde_el_login(self):
+        self.assertEqual(self.client.get(reverse("recuperar_password")).status_code, 200)
+        self.assertContains(self.client.get(reverse("login")), reverse("recuperar_password"))
+
+    def test_correo_registrado_recibe_el_enlace(self):
+        respuesta = self.client.post(reverse("recuperar_password"), {"email": "marta@correo.example"})
+        self.assertRedirects(respuesta, reverse("recuperar_password_enviado"))
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["marta@correo.example"])
+        self.assertIn("/usuarios/restablecer/", mail.outbox[0].body)
+        self.assertIn("marta", mail.outbox[0].body)  # recuerda el nombre de usuario
+
+    def test_correo_desconocido_no_revela_nada_ni_envia(self):
+        respuesta = self.client.post(reverse("recuperar_password"), {"email": "nadie@correo.example"})
+        self.assertRedirects(respuesta, reverse("recuperar_password_enviado"))
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_cuenta_sin_confirmar_no_recibe_enlace(self):
+        self.usuario.is_active = False
+        self.usuario.save()
+        self.client.post(reverse("recuperar_password"), {"email": "marta@correo.example"})
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_flujo_completo_cambia_la_contrasena(self):
+        self.client.post(reverse("recuperar_password"), {"email": "marta@correo.example"})
+        respuesta = self.client.get(enlace_de_restablecer(), follow=True)
+        self.assertContains(respuesta, "Escriba su nueva contraseña")
+
+        formulario = respuesta.redirect_chain[-1][0]
+        respuesta = self.client.post(
+            formulario, {"new_password1": "OtraClave#2027", "new_password2": "OtraClave#2027"}
+        )
+        self.assertRedirects(respuesta, reverse("restablecer_password_completo"))
+
+        self.assertFalse(self.client.login(username="marta", password="ClaveSegura#2026"))
+        self.assertTrue(self.client.login(username="marta", password="OtraClave#2027"))
+
+    def test_contrasena_nueva_debil_o_distinta_es_rechazada(self):
+        self.client.post(reverse("recuperar_password"), {"email": "marta@correo.example"})
+        formulario = self.client.get(enlace_de_restablecer(), follow=True).redirect_chain[-1][0]
+
+        debil = self.client.post(formulario, {"new_password1": "12345678", "new_password2": "12345678"})
+        self.assertEqual(debil.status_code, 200)
+        distinta = self.client.post(formulario, {"new_password1": "OtraClave#2027", "new_password2": "OtraClave#2028"})
+        self.assertEqual(distinta.status_code, 200)
+        self.assertTrue(User.objects.get(username="marta").check_password("ClaveSegura#2026"))
+
+    def test_el_enlace_solo_sirve_una_vez(self):
+        self.client.post(reverse("recuperar_password"), {"email": "marta@correo.example"})
+        enlace = enlace_de_restablecer()
+        formulario = self.client.get(enlace, follow=True).redirect_chain[-1][0]
+        self.client.post(formulario, {"new_password1": "OtraClave#2027", "new_password2": "OtraClave#2027"})
+
+        segunda = self.client.get(enlace, follow=True)
+        self.assertContains(segunda, "El enlace no es válido")
+
+    def test_enlace_alterado_no_es_valido(self):
+        self.client.post(reverse("recuperar_password"), {"email": "marta@correo.example"})
+        enlace = enlace_de_restablecer()
+        respuesta = self.client.get(enlace[:-2] + "x/", follow=True)
+        self.assertContains(respuesta, "El enlace no es válido")
+
+    def test_si_el_correo_no_se_puede_enviar_no_se_rompe_y_queda_en_los_logs(self):
+        with mock.patch("django.core.mail.EmailMultiAlternatives.send", side_effect=OSError("sin red")):
+            with self.assertLogs("django.contrib.auth", level="ERROR") as registro:
+                respuesta = self.client.post(reverse("recuperar_password"), {"email": "marta@correo.example"})
+        self.assertRedirects(respuesta, reverse("recuperar_password_enviado"))
+        self.assertIn("Failed to send password reset email", registro.output[0])
+
+
+class MascotasTests(TestCase):
+    def setUp(self):
+        from .models import Mascota
+
+        self.Mascota = Mascota
+        self.ana = User.objects.create_user("ana", "ana@correo.example", "ClaveSegura#2026")
+        self.pedro = User.objects.create_user("pedro", "pedro@correo.example", "ClaveSegura#2026")
+        Mascota.objects.create(propietario=self.ana, nombre="Rocky", especie="PERRO", raza="Criollo", edad_anios=3)
+        Mascota.objects.create(propietario=self.pedro, nombre="Misifu", especie="GATO", edad_anios=2)
+
+    def test_exige_iniciar_sesion(self):
+        respuesta = self.client.get(reverse("mis_mascotas"))
+        self.assertEqual(respuesta.status_code, 302)
+        self.assertIn(reverse("login"), respuesta.url)
+
+    def test_muestra_solo_las_mascotas_propias(self):
+        self.client.force_login(self.ana)
+        respuesta = self.client.get(reverse("mis_mascotas"))
+        self.assertContains(respuesta, "Rocky")
+        self.assertContains(respuesta, "Criollo")
+        self.assertNotContains(respuesta, "Misifu")
+
+    def test_sin_mascotas_muestra_invitacion_a_registrar(self):
+        sin_mascotas = User.objects.create_user("sola", "sola@correo.example", "ClaveSegura#2026")
+        self.client.force_login(sin_mascotas)
+        respuesta = self.client.get(reverse("mis_mascotas"))
+        self.assertContains(respuesta, "Aún no ha registrado mascotas.")
+
+    def test_agregar_una_mascota_lleva_a_la_lista_y_aparece(self):
+        self.client.force_login(self.ana)
+        respuesta = self.client.post(
+            reverse("nueva_mascota"), {"nombre": "Luna", "especie": "GATO", "raza": "", "edad_anios": "1"}
+        )
+        self.assertRedirects(respuesta, reverse("mis_mascotas"))
+        self.assertContains(self.client.get(reverse("mis_mascotas")), "Luna")
+        self.assertEqual(self.Mascota.objects.filter(propietario=self.ana).count(), 2)
+
+    def test_el_menu_tiene_el_enlace_solo_con_sesion(self):
+        self.assertNotContains(self.client.get(reverse("inicio")), reverse("mis_mascotas"))
+        self.client.force_login(self.ana)
+        self.assertContains(self.client.get(reverse("inicio")), reverse("mis_mascotas"))
+
+    def test_cuenta_las_citas_de_cada_mascota(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from app_agenda.models import Cita
+        from app_catalogo.models import Servicio
+
+        servicio = Servicio.objects.create(nombre="Paseo", tipo="PASEO", precio=1000)
+        rocky = self.Mascota.objects.get(nombre="Rocky")
+        Cita.objects.create(
+            cliente=self.ana, mascota=rocky, servicio=servicio, fecha_hora=timezone.now() + timedelta(days=2)
+        )
+        self.client.force_login(self.ana)
+        self.assertContains(self.client.get(reverse("mis_mascotas")), "<dd>1</dd>", html=True)
