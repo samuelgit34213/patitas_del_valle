@@ -21,3 +21,9 @@ Samuel – Ficha 3232516
 
 ## Pagina 
 https://patitas-del-valle-qgoa.onrender.com/
+
+
+user  admin_patitas_valle 
+ 
+password:
+ 4Leat0ria343_#Pa55word55$666-adm1n#321
