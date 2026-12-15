@@ -30,7 +30,7 @@ a:hover { color: var(--verde-oscuro); }
 /* ---------- Barra superior ---------- */
 .barra-patitas { background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 1030; }
 .barra-patitas .navbar-brand { font-weight: 800; font-size: 1.35rem; color: var(--verde); display: flex; align-items: center; gap: .5rem; }
-.barra-patitas .navbar-brand img { width: 34px; height: 34px; }
+
 .barra-patitas .nav-link { color: var(--tinta); font-weight: 500; border-radius: 999px; padding: .4rem .9rem !important; transition: background .15s; }
 .barra-patitas .nav-link:hover { background: var(--menta); }
 .pastilla-carrito { background: var(--mango); color: var(--tinta) !important; font-weight: 700; }
@@ -213,3 +213,9 @@ a:hover { color: var(--verde-oscuro); }
 .tm-datos dt { color: var(--suave); font-weight: 500; }
 .tm-datos dd { margin: 0; font-weight: 700; color: var(--verde-oscuro); }
 .tm-pie { padding: .5rem 1.2rem 1.2rem; }
+
+/* ---------- Logo ---------- */
+.logo-marca { height: 46px; width: auto; display: block; }
+.logo-pie { background: #fff; border-radius: 50%; width: 44px; height: 44px; display: inline-grid; place-items: center; flex: none; }
+.logo-pie img { width: 34px; height: auto; display: block; }
+@media (max-width: 575px) { .logo-marca { height: 40px; } }

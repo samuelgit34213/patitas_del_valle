@@ -231,3 +231,16 @@ class AdminValoresTests(TestCase):
         respuesta = self.client.get(self.url_producto)
         self.assertContains(respuesta, 'min="0.01"')
         self.assertContains(respuesta, 'min="0"')
+
+
+class LogoTests(TestCase):
+    def test_la_portada_muestra_el_logo_en_el_titulo(self):
+        from pathlib import Path
+
+        from django.conf import settings
+
+        self.assertTrue((Path(settings.BASE_DIR) / "static" / "img" / "logo.png").exists())
+        respuesta = self.client.get(reverse("inicio"))
+        self.assertContains(respuesta, 'class="logo-marca"')
+        self.assertContains(respuesta, "img/logo.png")
+        self.assertNotContains(respuesta, "🐾 Patitas del Valle")
