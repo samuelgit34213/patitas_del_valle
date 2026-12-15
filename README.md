@@ -19,5 +19,5 @@ python manage.py test
 ## Autor
 Samuel – Ficha 3232516
 
-## Correo de confirmación
-Vea `CORREO.md` para configurar el envío del correo de confirmación de cuenta.
+## Pagina 
+https://patitas-del-valle-qgoa.onrender.com/
