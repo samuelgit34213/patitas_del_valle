@@ -1,3 +1,5 @@
+"""Codigo de usuarios, perfiles y mascotas."""
+
 from functools import wraps
 
 from django.contrib import messages

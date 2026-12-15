@@ -1,3 +1,5 @@
+"""Codigo de agenda y citas."""
+
 from django.urls import path
 
 from . import views

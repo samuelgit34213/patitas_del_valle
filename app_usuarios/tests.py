@@ -1,3 +1,5 @@
+"""Codigo de usuarios, perfiles y mascotas."""
+
 import re
 from unittest import mock
 

@@ -1,3 +1,5 @@
+"""Codigo de catalogo de productos y servicios."""
+
 from django.contrib import admin
 from django.utils.html import format_html
 

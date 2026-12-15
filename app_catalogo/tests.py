@@ -1,3 +1,5 @@
+"""Codigo de catalogo de productos y servicios."""
+
 from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse

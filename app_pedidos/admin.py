@@ -1,3 +1,5 @@
+"""Codigo de carrito y pedidos."""
+
 from django.contrib import admin
 
 from .models import DetallePedido, Pedido

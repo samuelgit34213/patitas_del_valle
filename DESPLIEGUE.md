@@ -1,162 +1,149 @@
-# 🚀 Despliegue de Patitas del Valle
+# Despliegue de Patitas del Valle
 
-> **Cuaderno 11 · GitHub + Neon + Render**  
-> Guía rápida para publicar el proyecto Django en internet.
+Esta guia describe el despliegue del proyecto Django con GitHub, Render y Neon.
 
----
+## 1. Preparar el proyecto
 
-## 📌 Vista general
+Desde la carpeta que contiene el archivo manage.py, ejecute:
 
-```mermaid
-flowchart LR
-    A[💻 Código] -->|git push| B[🐙 GitHub]
-    B -->|Build y deploy| C[🌐 Render]
-    C -->|DATABASE_URL| D[(🐘 Neon PostgreSQL)]
-
-    C --> E[✅ Sitio público]
-    C --> F[🛠️ Django Admin]
-```
-
-| Componente | Servicio | Función |
-|---|---|---|
-| Código fuente | **GitHub** | Guarda y entrega las versiones del proyecto |
-| Aplicación web | **Render** | Ejecuta Django y entrega el sitio |
-| Base de datos | **Neon** | Almacena usuarios, productos y pedidos |
-
----
-
-## 1️⃣ Antes de subir
-
-Ejecute desde la carpeta que contiene `manage.py`:
-
-```powershell
 python revisar_despliegue.py
-```
 
-Debe terminar sin ningún resultado **FALTA**. El script también genera:
+El resultado debe indicar que no existen revisiones con el estado FALTA. El programa genera el archivo revision_despliegue.csv con la evidencia de la revision previa.
 
-- 📄 `revision_despliegue.csv`
-- ✅ Una revisión previa de dependencias, archivos, Git y configuración de Django
+Antes de continuar, confirme que el archivo .gitignore excluye db.sqlite3, .env, venv, __pycache__ y staticfiles.
 
-> ⚠️ También revise que `db.sqlite3`, `.env`, `venv` y `staticfiles` estén excluidos por `.gitignore`.
+## 2. Subir el proyecto a GitHub
 
----
+Ejecute los siguientes comandos:
 
-## 2️⃣ Subir el proyecto a GitHub
-
-```powershell
 git init
 git add .
 git commit -m "Preparar despliegue"
 git branch -M main
 git remote add origin https://github.com/USUARIO/REPOSITORIO.git
 git push -u origin main
-```
 
-| Revisión | Resultado esperado |
-|---|---|
-| Rama | `main` |
-| Archivos sensibles | No deben aparecer en Git |
-| Carpeta del proyecto | Contiene `manage.py` |
+La rama principal debe llamarse main y los archivos sensibles no deben estar incluidos en el repositorio.
 
----
+## 3. Crear la base de datos en Neon
 
-## 3️⃣ Crear la base de datos en Neon
+1. Cree un proyecto y una base de datos en Neon.
+2. Seleccione una region cercana a la aplicacion de Render.
+3. Copie la cadena de conexion.
 
-1. Cree un proyecto y una base de datos en **Neon**.
-2. Seleccione una región cercana a la aplicación.
-3. Copie la cadena de conexión.
+Utilice la cadena sin el segmento -pooler y asegurese de que incluya sslmode=require.
 
-> 🔑 Use la cadena **sin `-pooler`** y agregue `sslmode=require` si no aparece.
+Ejemplo:
 
-Ejemplo de formato:
-
-```text
 postgresql://usuario:clave@host/neondb?sslmode=require
-```
 
----
+## 4. Crear el servicio web en Render
 
-## 4️⃣ Crear el servicio en Render
+1. Cree un Web Service y conectelo al repositorio de GitHub.
+2. Seleccione la rama main.
+3. Deje vacio el campo Root Directory.
+4. Use las siguientes configuraciones.
 
-En Render, cree un **Web Service** conectado al repositorio de GitHub.
+Nombre del servicio: patitas-su-nombre
 
-| Campo | Configuración |
-|---|---|
-| Name | `patitas-su-nombre` |
-| Branch | `main` |
-| Region | Cercana a la región de Neon |
-| Root Directory | Vacío |
-| Build Command | `bash build.sh` |
-| Start Command | `python -m gunicorn pr_patitas.wsgi:application` |
-| Instance Type | `Free` |
+Region: cercana a la region de Neon
 
-### Variables de entorno
+Tipo de instancia: Free
 
-| Variable | Valor |
-|---|---|
-| `DATABASE_URL` | Cadena de conexión completa de Neon |
-| `SECRET_KEY` | Pulse **Generate** para crear una clave segura |
-| `DEBUG` | `False` |
-| `WEB_CONCURRENCY` | `2` |
-| `DJANGO_SUPERUSER_USERNAME` | `admin_patitas` |
-| `DJANGO_SUPERUSER_EMAIL` | `admin@correo.example` |
-| `DJANGO_SUPERUSER_PASSWORD` | Una clave larga y exclusiva |
+Comando de compilacion:
+bash build.sh
 
----
+Comando de inicio:
+python -m gunicorn pr_patitas.wsgi:application
 
-## 5️⃣ Inicializar el sitio
+## 5. Configurar las variables de entorno
 
-Después de que el despliegue termine:
+Agregue las siguientes variables en Environment de Render:
 
-1. Abra `https://patitas-su-nombre.onrender.com/admin/`
-2. Inicie sesión con el superusuario.
-3. Abra `https://patitas-su-nombre.onrender.com/catalogo/inicializar/`
-4. Use **Cargar datos de ejemplo** si desea poblar el catálogo.
+DATABASE_URL
+Cadena de conexion completa de Neon.
 
----
+SECRET_KEY
+Genere una clave segura con el boton Generate.
 
-## 6️⃣ Verificar el sitio publicado
+DEBUG
+False
 
-Ejecute:
+WEB_CONCURRENCY
+2
 
-```powershell
-python verificar_sitio.py https://patitas-su-nombre.onrender.com
-```
+DJANGO_SUPERUSER_USERNAME
+admin_patitas
 
-### Pruebas incluidas
+DJANGO_SUPERUSER_EMAIL
+admin@correo.example
 
-| Estado | Ruta comprobada |
-|---|---|
-| `200` | Inicio, catálogo y servicios |
-| `200` | Inicio de sesión y panel administrativo |
-| `200` | Archivo CSS servido por WhiteNoise |
-| `302` | Acceso protegido sin sesión |
-| `404` | Página de error propia |
+DJANGO_SUPERUSER_PASSWORD
+Una clave larga y exclusiva.
+
+No coloque secretos directamente en el codigo fuente.
+
+## 6. Inicializar el sitio
+
+Cuando Render termine el despliegue:
+
+1. Ingrese al panel administrativo en:
+https://patitas-su-nombre.onrender.com/admin/
+
+2. Inicie sesion con el superusuario configurado.
+3. Abra:
+https://patitas-su-nombre.onrender.com/catalogo/inicializar/
+
+4. Si lo necesita, use Cargar datos de ejemplo.
 
 La primera visita puede tardar hasta un minuto si el servicio gratuito estaba detenido.
 
----
+## 7. Verificar el sitio publicado
 
-## 📦 Evidencias para entregar
+Ejecute:
 
-Guarde estos archivos junto a los resultados del despliegue:
+python verificar_sitio.py https://patitas-su-nombre.onrender.com
 
-- [ ] `revision_despliegue.csv`
-- [ ] `verificacion_sitio.csv`
-- [ ] Captura del servicio activo en Render
-- [ ] Captura de la base de datos en Neon
-- [ ] Captura del sitio y del panel de administración
+El script comprueba las siguientes rutas:
 
----
+1. /: pagina de inicio.
+2. /catalogo/: catalogo de productos.
+3. /catalogo/servicios/: lista de servicios.
+4. /usuarios/login/: formulario de ingreso.
+5. /admin/login/: ingreso administrativo.
+6. /static/css/patitas.css: archivo estatico con WhiteNoise.
+7. /tienda/mis-pedidos/: debe redirigir al ingreso sin sesion.
+8. /esta-ruta-no-existe/: debe mostrar la pagina 404 propia.
 
-## 🧭 Rutas útiles
+La comprobacion genera el archivo verificacion_sitio.csv.
 
-| Función | Dirección |
-|---|---|
-| Sitio público | `/` |
-| Catálogo | `/catalogo/` |
-| Servicios | `/catalogo/servicios/` |
-| Inicio de sesión | `/usuarios/login/` |
-| Administración | `/admin/` |
-| Inicializar datos | `/catalogo/inicializar/` |
+## 8. Evidencias
+
+Para la entrega, conserve los siguientes archivos y capturas:
+
+1. revision_despliegue.csv
+2. verificacion_sitio.csv
+3. Captura del servicio activo en Render.
+4. Captura de la base de datos en Neon.
+5. Captura del sitio publicado.
+6. Captura del panel administrativo.
+
+## 9. Direcciones utiles
+
+Sitio publico:
+/
+
+Catalogo:
+/catalogo/
+
+Servicios:
+/catalogo/servicios/
+
+Inicio de sesion:
+/usuarios/login/
+
+Administracion:
+/admin/
+
+Inicializacion de datos:
+/catalogo/inicializar/

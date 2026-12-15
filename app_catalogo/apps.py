@@ -1,3 +1,5 @@
+"""Codigo de catalogo de productos y servicios."""
+
 from django.apps import AppConfig
 
 

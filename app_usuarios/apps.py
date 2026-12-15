@@ -1,3 +1,5 @@
+"""Codigo de usuarios, perfiles y mascotas."""
+
 from django.apps import AppConfig
 
 

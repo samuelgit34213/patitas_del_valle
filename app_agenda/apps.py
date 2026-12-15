@@ -1,3 +1,5 @@
+"""Codigo de agenda y citas."""
+
 from django.apps import AppConfig
 
 

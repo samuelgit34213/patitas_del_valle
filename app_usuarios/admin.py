@@ -1,3 +1,5 @@
+"""Codigo de usuarios, perfiles y mascotas."""
+
 from django.contrib import admin
 
 from .models import Mascota, Perfil

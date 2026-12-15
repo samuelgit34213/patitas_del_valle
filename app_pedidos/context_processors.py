@@ -1,3 +1,5 @@
+"""Codigo de carrito y pedidos."""
+
 from .carrito import cantidad_total
 
 

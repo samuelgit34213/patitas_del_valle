@@ -1,3 +1,5 @@
+"""Codigo de usuarios, perfiles y mascotas."""
+
 from django.contrib.auth import views as vistas_auth
 from django.urls import path
 

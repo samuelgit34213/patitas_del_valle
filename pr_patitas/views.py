@@ -1,3 +1,5 @@
+"""Codigo de configuracion y rutas principales del proyecto."""
+
 from django.shortcuts import render
 
 from app_catalogo.models import Categoria, Producto, Servicio

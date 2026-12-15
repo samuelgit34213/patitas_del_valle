@@ -4,7 +4,7 @@ Proyecto integrador del curso de Django 5.2 (SENA – ADSO).
 
 ## Instalación
 1. python -m venv venv
-2. venv\Scripts\activate        (Linux/macOS: source venv/bin/activate)
+2. venv\Scripts\activate      
 3. pip install -r requirements.txt
 4. python manage.py migrate
 5. python manage.py createsuperuser

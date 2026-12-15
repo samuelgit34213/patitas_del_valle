@@ -1,3 +1,5 @@
+"""Codigo de catalogo de productos y servicios."""
+
 from django.urls import path
 
 from . import views

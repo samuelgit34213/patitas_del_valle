@@ -1,3 +1,5 @@
+"""Codigo de carrito y pedidos."""
+
 from django.conf import settings
 from django.db import models
 

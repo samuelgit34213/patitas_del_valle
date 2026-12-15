@@ -1,3 +1,5 @@
+"""Codigo de agenda y citas."""
+
 from datetime import datetime, timedelta
 
 from django.contrib import messages

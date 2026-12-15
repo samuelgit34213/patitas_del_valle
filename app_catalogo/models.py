@@ -1,3 +1,5 @@
+"""Codigo de catalogo de productos y servicios."""
+
 from decimal import Decimal
 
 from django.core.validators import MinValueValidator
